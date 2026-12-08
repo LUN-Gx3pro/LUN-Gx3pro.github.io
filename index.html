@@ -33,7 +33,7 @@
     /* Navbar */
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 14px 18px; margin-bottom: 32px;
+      gap: 12px; padding: 14px 18px; margin-bottom: 28px;
       background: rgba(19, 23, 26, 0.85); backdrop-filter: blur(10px);
       border: 1px solid var(--border); border-radius: 18px;
     }
@@ -50,11 +50,11 @@
 
     /* Hero */
     .hero {
-      text-align: center; padding: 48px 24px; border-radius: 26px;
+      text-align: center; padding: 44px 24px; border-radius: 26px;
       background: linear-gradient(145deg, rgba(22, 28, 32, 0.95), rgba(11, 13, 14, 0.95));
       border: 1px solid var(--border);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
-      margin-bottom: 36px;
+      margin-bottom: 20px;
     }
     .pill {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
@@ -68,6 +68,7 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 13px 24px; border-radius: 14px; font-weight: 800; font-size: 0.98rem;
+      border: none; cursor: pointer; font-family: inherit;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .btn:hover { transform: translateY(-2px); }
@@ -80,6 +81,21 @@
       border: 1px solid var(--border);
     }
     .release-meta { margin-top: 14px; font-size: 0.86rem; color: var(--muted); }
+
+    /* Live Stats Bar */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px;
+      margin-bottom: 34px;
+    }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px 20px; text-align: center;
+    }
+    .stat-num {
+      font-size: 1.75rem; font-weight: 900; color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
 
     /* Section Headings */
     .sec-head { margin: 38px 0 18px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -124,6 +140,24 @@
     .faq-item strong { display: block; color: var(--accent); margin-bottom: 6px; font-size: 1rem; }
     .faq-item p { color: var(--muted); font-size: 0.93rem; }
 
+    /* Suggestions Form (No Account Needed) */
+    .form-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 24px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      background: var(--surface-hi); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text); font-family: inherit; font-size: 0.95rem; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .form-status { margin-top: 12px; font-size: 0.92rem; color: var(--accent); display: none; }
+
     /* Footer */
     footer {
       margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -141,8 +175,9 @@
       </div>
       <div class="nav-links">
         <a href="#features">المميزات</a>
-        <a href="#themes">الثيمات والسكينز</a>
-        <a href="#security">البطاقة التقنية</a>
+        <a href="#themes">الثيمات</a>
+        <a href="#security">الأمان</a>
+        <a href="#suggestions">الاقتراحات</a>
         <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener">التحميل</a>
       </div>
     </nav>
@@ -158,9 +193,25 @@
         <a id="dl-btn" class="btn btn-primary" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener">
           ⬇ تحميل أحدث نسخة (APK)
         </a>
-        <a class="btn btn-outline" href="#security">🔒 البطاقة التقنية والأمان</a>
+        <a class="btn btn-outline" href="#suggestions">💡 أرسل اقتراحك</a>
       </div>
       <div id="release-info" class="release-meta">المستودع الرسمي للإصدارات: LUN-Gx3pro/LUN-Gx3pro-Releases</div>
+    </section>
+
+    <!-- Live Stats Bar -->
+    <section class="stats-bar">
+      <div class="stat-box">
+        <div id="stat-visitors" class="stat-num">...</div>
+        <div class="stat-label">زوار الصفحة</div>
+      </div>
+      <div class="stat-box">
+        <div id="stat-downloads" class="stat-num">...</div>
+        <div class="stat-label">إجمالي التحميلات (APK)</div>
+      </div>
+      <div class="stat-box">
+        <div id="stat-version" class="stat-num">—</div>
+        <div class="stat-label">أحدث إصدار رسمي</div>
+      </div>
     </section>
 
     <div class="sec-head" id="features">
@@ -254,6 +305,41 @@
       </div>
     </section>
 
+    <div class="sec-head" id="suggestions">
+      <h2>فضاء الاقتراحات والملاحظات</h2>
+      <span>أرسل رأيك مباشرة دون الحاجة لحساب</span>
+    </div>
+    <section class="form-card">
+      <form id="suggestion-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="sug-name">الاسم (اختياري)</label>
+            <input id="sug-name" type="text" placeholder="مثال: أحمد" />
+          </div>
+          <div class="field">
+            <label for="sug-car">نوع السيارة والهاتف</label>
+            <input id="sug-car" type="text" placeholder="مثال: Geely GX3 Pro / Redmi" />
+          </div>
+          <div class="field">
+            <label for="sug-type">نوع الملاحظة</label>
+            <select id="sug-type">
+              <option value="ميزة جديدة">💡 اقتراح ميزة جديدة</option>
+              <option value="ثيم أو تصميم">🎨 طلب ثيم أو أيقونة</option>
+              <option value="مشكلة تقنية">🛠️ الإبلاغ عن مشكلة</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 16px;">
+          <label for="sug-msg">تفاصيل الاقتراح أو الملاحظة</label>
+          <textarea id="sug-msg" required placeholder="اكتب اقتراحك هنا بكل وضوح..."></textarea>
+        </div>
+        <div class="cta-row" style="justify-content: flex-start;">
+          <button type="submit" class="btn btn-primary">📨 إرسال الاقتراح</button>
+        </div>
+        <div id="form-status" class="form-status"></div>
+      </form>
+    </section>
+
     <footer>
       <p>
         <strong>LUN-Gx3pro</strong> — مبني انطلاقاً من المشروع مفتوح المصدر
@@ -264,17 +350,75 @@
   </div>
 
   <script>
-    fetch("https://api.github.com/repos/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest")
+    // 1. Live Releases + Total Downloads from GitHub API
+    fetch("https://api.github.com/repos/LUN-Gx3pro/LUN-Gx3pro-Releases/releases")
+      .then(r => r.ok ? r.json() : null)
+      .then(releases => {
+        if (!Array.isArray(releases) || releases.length === 0) return;
+        let totalDownloads = 0;
+        for (const rel of releases) {
+          for (const asset of (rel.assets || [])) {
+            totalDownloads += (asset.download_count || 0);
+          }
+        }
+        document.getElementById("stat-downloads").textContent = totalDownloads.toLocaleString("en-US");
+        const latest = releases[0];
+        if (latest && latest.tag_name) {
+          document.getElementById("stat-version").textContent = latest.tag_name;
+          document.getElementById("release-info").textContent = "أحدث إصدار رسمي: " + latest.tag_name + " — جاهز للتحميل المباشر";
+          const apk = (latest.assets || []).find(a => a.name && a.name.endsWith(".apk"));
+          if (apk && apk.browser_download_url) {
+            document.getElementById("dl-btn").href = apk.browser_download_url;
+          }
+        }
+      })
+      .catch(() => {
+        document.getElementById("stat-downloads").textContent = "—";
+      });
+
+    // 2. Live Visitor Counter (free CounterAPI)
+    fetch("https://api.counterapi.dev/v1/lun-gx3pro/visits/up")
       .then(r => r.ok ? r.json() : null)
       .then(data => {
-        if (!data || !data.tag_name) return;
-        const apk = (data.assets || []).find(a => a.name && a.name.endsWith(".apk"));
-        const btn = document.getElementById("dl-btn");
-        const meta = document.getElementById("release-info");
-        if (apk && apk.browser_download_url) btn.href = apk.browser_download_url;
-        meta.textContent = "أحدث إصدار رسمي: " + data.tag_name + " — جاهز للتحميل المباشر";
+        document.getElementById("stat-visitors").textContent =
+          (data && typeof data.count === "number") ? data.count.toLocaleString("en-US") : "—";
       })
-      .catch(() => {});
+      .catch(() => {
+        document.getElementById("stat-visitors").textContent = "—";
+      });
+
+    // 3. Suggestions Form (add your Formspree / Web3Forms endpoint below when ready)
+    const SUGGESTION_ENDPOINT = "";
+    document.getElementById("suggestion-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("form-status");
+      const name = document.getElementById("sug-name").value.trim() || "زائر";
+      const car = document.getElementById("sug-car").value.trim() || "غير محدد";
+      const type = document.getElementById("sug-type").value;
+      const msg = document.getElementById("sug-msg").value.trim();
+      if (!msg) return;
+
+      statusEl.style.display = "block";
+      if (SUGGESTION_ENDPOINT) {
+        statusEl.textContent = "جاري الإرسال...";
+        try {
+          const res = await fetch(SUGGESTION_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ name, car, type, message: msg }),
+          });
+          if (res.ok) {
+            statusEl.textContent = "✓ تم استلام اقتراحك بنجاح، شكراً لمساهمتك!";
+            e.target.reset();
+            return;
+          }
+        } catch (_) {}
+      }
+      // Fallback: copy formatted suggestion so user can paste it anywhere or save via Google Forms once linked
+      const summary = `[${type}] (${car} - ${name}): ${msg}`;
+      try { await navigator.clipboard.writeText(summary); } catch (_) {}
+      statusEl.textContent = "✓ تم تجهيز اقتراحك ونسخه! (اربط رابط Formspree/Web3Forms في SUGGESTION_ENDPOINT ليصل آلياً دون نسخ.)";
+    });
   </script>
 </body>
 </html>
