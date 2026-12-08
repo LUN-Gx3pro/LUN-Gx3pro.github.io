@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUN-Gx3pro — واجهة القيادة الذكية لسيارات CarbitLink و Geely</title>
+  <meta name="description" content="تطبيق LUN-Gx3pro لتشغيل Android Auto بملء الشاشة، قراءات OBD-II، المساعد الصوتي، القرآن والإذاعة على شاشات CarbitLink و Geely GX3 Pro." />
+  <style>
+    :root {
+      --bg: #0b0d0e;
+      --surface: #13171a;
+      --surface-hi: #192024;
+      --border: rgba(94, 211, 168, 0.24);
+      --accent: #5ed3a8;
+      --blue: #2979ff;
+      --cyan: #00e5ff;
+      --gold: #ffd54f;
+      --text: #f1f3f4;
+      --muted: #9aa0a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(94, 211, 168, 0.12), transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(41, 121, 255, 0.10), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 18px 64px; }
+
+    /* Navbar */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 18px; margin-bottom: 32px;
+      background: rgba(19, 23, 26, 0.85); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+    .brand-badge {
+      width: 34px; height: 22px; border-radius: 8px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 12px rgba(94, 211, 168, 0.45);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px;
+    }
+    .brand-badge span { background: rgba(94, 211, 168, 0.25); border-radius: 2px; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      text-align: center; padding: 48px 24px; border-radius: 26px;
+      background: linear-gradient(145deg, rgba(22, 28, 32, 0.95), rgba(11, 13, 14, 0.95));
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      margin-bottom: 36px;
+    }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(94, 211, 168, 0.12); border: 1px solid var(--border);
+      color: var(--accent); font-size: 0.85rem; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 900; margin-bottom: 14px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { max-width: 680px; margin: 0 auto 26px; color: var(--muted); font-size: 1.05rem; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 14px; font-weight: 800; font-size: 0.98rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #34b88c);
+      color: #07130f; box-shadow: 0 8px 24px rgba(94, 211, 168, 0.30);
+    }
+    .btn-outline {
+      background: var(--surface-hi); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .release-meta { margin-top: 14px; font-size: 0.86rem; color: var(--muted); }
+
+    /* Section Headings */
+    .sec-head { margin: 38px 0 18px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 1.45rem; font-weight: 800; }
+    .sec-head span { color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+
+    /* Grids */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px; padding: 20px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .icon-dot {
+      width: 38px; height: 38px; border-radius: 12px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(94, 211, 168, 0.14); color: var(--accent); font-size: 1.2rem;
+    }
+
+    /* Themes Preview */
+    .theme-card { position: relative; overflow: hidden; border-color: var(--border); }
+    .theme-preview {
+      height: 110px; border-radius: 14px; margin-bottom: 14px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .theme-mint { background: linear-gradient(135deg, #0b1613, #0d1117); box-shadow: inset 0 0 24px rgba(94, 211, 168, 0.25); }
+    .theme-gold { background: linear-gradient(135deg, #1b1509, #0d0e11); box-shadow: inset 0 0 24px rgba(255, 213, 79, 0.22); }
+    .theme-rgb { background: linear-gradient(135deg, #0b1420, #190d24); box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.25); }
+    .badge-soon {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem;
+      background: rgba(255,255,255,0.08); color: var(--accent); font-weight: 700;
+    }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px; padding: 16px 20px;
+    }
+    .faq-item strong { display: block; color: var(--accent); margin-bottom: 6px; font-size: 1rem; }
+    .faq-item p { color: var(--muted); font-size: 0.93rem; }
+
+    /* Footer */
+    footer {
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center; color: var(--muted); font-size: 0.88rem;
+    }
+    footer a { color: var(--accent); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-badge"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <span>LUN-Gx3pro</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#themes">الثيمات والسكينز</a>
+        <a href="#security">البطاقة التقنية</a>
+        <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener">التحميل</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">مخصّص لشاشات CarbitLink / EasyConnection و Geely GX3 Pro</div>
+      <h1>واجهة قيادة ذكية مع <span>Android Auto</span> بملء الشاشة</h1>
+      <p>
+        حوّل شاشة سيارتك إلى مقصورة عصرية متكاملة: Android Auto بشاشة كاملة عبر كابل USB، قراءات OBD-II الحية،
+        مساعد صوتي ذكي، القرآن الكريم، الإذاعة، مواقيت الصلاة، وإضاءة محيطية تفاعلية.
+      </p>
+      <div class="cta-row">
+        <a id="dl-btn" class="btn btn-primary" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener">
+          ⬇ تحميل أحدث نسخة (APK)
+        </a>
+        <a class="btn btn-outline" href="#security">🔒 البطاقة التقنية والأمان</a>
+      </div>
+      <div id="release-info" class="release-meta">المستودع الرسمي للإصدارات: LUN-Gx3pro/LUN-Gx3pro-Releases</div>
+    </section>
+
+    <div class="sec-head" id="features">
+      <h2>المميزات الرئيسية</h2>
+      <span>مصمّم للقيادة المريحة باللغة العربية</span>
+    </div>
+    <section class="grid">
+      <div class="card">
+        <div class="icon-dot">🚗</div>
+        <h3>Android Auto بملء الشاشة</h3>
+        <p>عرض خرائط Google وتطبيقات الملاحة والصوتيات على كامل الشاشة مع فحص وتشغيل Head Unit Server تلقائياً.</p>
+      </div>
+      <div class="card">
+        <div class="icon-dot">📊</div>
+        <h3>قراءات السيارة والتشخيص</h3>
+        <p>عدادات السرعة و RPM، الحرارة والبطارية، قراءة ومسح الأعطال، ووضع فحص متقدم آمن للقراءة فقط عبر OBD-II.</p>
+      </div>
+      <div class="card">
+        <div class="icon-dot">🎙️</div>
+        <h3>مساعد جيلي الصوتي</h3>
+        <p>شعار جيلي النيون التفاعلي، أوامر قيادة عربية سريعة، تشغيل وإغلاق الشاشات، والاستدعاء عبر زر المقود.</p>
+      </div>
+      <div class="card">
+        <div class="icon-dot">📻</div>
+        <h3>القرآن والإذاعة ومواقيت الصلاة</h3>
+        <p>استماع متواصل في الخلفية أثناء القيادة مع مفضلة سريعة في جهة السائق ومواقيت الصلاة وحالة الطقس.</p>
+      </div>
+      <div class="card">
+        <div class="icon-dot">🌈</div>
+        <h3>إضاءة محيطية تفاعلية (RGB)</h3>
+        <p>توهج محيطي ناعم حول حواف الشاشة يتفاعل مع الموسيقى ويتوافق مع لون الثيم المختار.</p>
+      </div>
+      <div class="card">
+        <div class="icon-dot">🔌</div>
+        <h3>اتصال USB مستقر</h3>
+        <p>اتصال مباشر سريع عبر كابل USB لنقل البيانات دون تقطيع مع إبقاء البلوتوث متفرغاً للصوت وقارئ OBD-II.</p>
+      </div>
+    </section>
+
+    <div class="sec-head" id="themes">
+      <h2>الثيمات والأيقونات والسكينز</h2>
+      <span>قريباً — حزم قابلة للتحميل</span>
+    </div>
+    <section class="grid">
+      <div class="card theme-card">
+        <div class="theme-preview theme-mint">
+          <span class="badge-soon">Mint Neon</span>
+          <small style="color:#5ed3a8">ثيم النعناع الافتراضي</small>
+        </div>
+        <h3>ثيم النعناع النيون</h3>
+        <p>خلفية AMOLED داكنة مع حدود وإضاءات باللون الأخضر النعناعي وأيقونات متناسقة.</p>
+      </div>
+      <div class="card theme-card">
+        <div class="theme-preview theme-gold">
+          <span class="badge-soon">Royal Gold</span>
+          <small style="color:#ffd54f">ثيم ذهبي ليلي</small>
+        </div>
+        <h3>الثيم الذهبي الكلاسيكي</h3>
+        <p>تدرجات ذهبية هادئة للقيادة الليلية مع مؤشرات وعدادات دافئة مريحة للعين.</p>
+      </div>
+      <div class="card theme-card">
+        <div class="theme-preview theme-rgb">
+          <span class="badge-soon">Cyber RGB</span>
+          <small style="color:#00e5ff">حزمة سكينز قادمة</small>
+        </div>
+        <h3>ثيم الألوان المتعددة RGB</h3>
+        <p>حزم سكينز وأيقونات مخصّصة قابلة للتحميل المباشر وتثبيتها داخل التطبيق لاحقاً.</p>
+      </div>
+    </section>
+
+    <div class="sec-head" id="security">
+      <h2>البطاقة التقنية — أسئلة الأمان والخصوصية</h2>
+      <span>شفافية كاملة للمستخدمين</span>
+    </div>
+    <section class="faq-list">
+      <div class="faq-item">
+        <strong>1. هل التطبيق آمن على هاتفي وهل يطلب صلاحيات Root؟</strong>
+        <p>نعم آمن تماماً؛ يعمل داخل بيئة حماية أندرويد الرسمية (Android Sandbox) ولا يطلب Root أو أي تعديل للنظام.</p>
+      </div>
+      <div class="faq-item">
+        <strong>2. هل يتدخل التطبيق في برمجة كمبيوتر السيارة (ECU / BCM)؟</strong>
+        <p>لا، جميع فحوصات التشخيص المتقدم تعمل بوضع القراءة فقط (Read-Only) ولا تعدّل أي برمجة أو إعدادات في السيارة.</p>
+      </div>
+      <div class="faq-item">
+        <strong>3. لماذا يطلب التطبيق صلاحية إمكانية الوصول (Accessibility)؟</strong>
+        <p>تُستخدم حصرياً لتفعيل خيار Start head unit server على الهاتف تلقائياً عند تشغيل Android Auto دون فتح الإعدادات يدوياً.</p>
+      </div>
+      <div class="faq-item">
+        <strong>4. لماذا يظهر تنبيه Google Play Protect عند التثبيت؟</strong>
+        <p>لأن التطبيق منشور خارج متجر Google Play كملف APK مستقل. تأكد دائماً من التحميل عبر رابط الإصدارات الرسمي في هذه الصفحة.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <strong>LUN-Gx3pro</strong> — مبني انطلاقاً من المشروع مفتوح المصدر
+        <a href="https://github.com/osnmoh007/X3Pro" target="_blank" rel="noopener">osnmoh007/X3Pro</a>
+        (رخصة GPL-3.0).
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    fetch("https://api.github.com/repos/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !data.tag_name) return;
+        const apk = (data.assets || []).find(a => a.name && a.name.endsWith(".apk"));
+        const btn = document.getElementById("dl-btn");
+        const meta = document.getElementById("release-info");
+        if (apk && apk.browser_download_url) btn.href = apk.browser_download_url;
+        meta.textContent = "أحدث إصدار رسمي: " + data.tag_name + " — جاهز للتحميل المباشر";
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
