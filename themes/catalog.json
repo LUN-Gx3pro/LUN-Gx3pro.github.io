@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-11",
+  "baseUrl": "https://lun-gx3pro.github.io/themes/",
+  "items": [
+    {
+      "id": "sakura-glow",
+      "type": "bundle",
+      "name": "ساكورا المضيء",
+      "subtitle": "ألبوم متكامل · طابع نسائي ناعم",
+      "description": "8 أيقونات PNG شفافة بدون إطار بتدرج وردي وبنفسجي مع خلفية أستوديو ناعمة ولون تمييز متناسق.",
+      "accentColor": "#F472B6",
+      "previewColors": [
+        "#180C1A",
+        "#F472B6",
+        "#C084FC",
+        "#FDE68A"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 23,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/sakura-glow.zip"
+    },
+    {
+      "id": "turbo-neon",
+      "type": "bundle",
+      "name": "توربو نيون",
+      "subtitle": "ألبوم متكامل · رياضي شبابي",
+      "description": "8 أيقونات PNG شفافة بخطوط سماوية وبرتقالية حادة مع خلفية كربونية مضيئة لشاشة السيارة.",
+      "accentColor": "#00E5FF",
+      "previewColors": [
+        "#08101C",
+        "#00E5FF",
+        "#FF3D00",
+        "#76FF03"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 24,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/turbo-neon.zip"
+    },
+    {
+      "id": "royal-gold-icons",
+      "type": "icons",
+      "name": "الذهبي الملكي",
+      "subtitle": "ثيم أيقونات فقط · بدون خلفية",
+      "description": "مجموعة 8 أيقونات ذهبية شفافة بدون إطار تعمل فوق أي خلفية تختارها على شاشة السيارة.",
+      "accentColor": "#FFD54F",
+      "previewColors": [
+        "#12100A",
+        "#FFD54F",
+        "#F59E0B",
+        "#FFF8E1"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": false,
+      "wallpaperCount": 0,
+      "sizeKb": 14,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/royal-gold-icons.zip"
+    },
+    {
+      "id": "night-highway-wallpapers",
+      "type": "wallpaper",
+      "name": "خلفيات الطريق الليلي",
+      "subtitle": "حزمة خلفيات إضافية · 1920×720",
+      "description": "خلفيتان عريضتان بدقة شاشات السيارات (2.67:1) بألوان هادئة غير مشتتة للقيادة الليلية.",
+      "accentColor": "#5ED3A8",
+      "previewColors": [
+        "#0A0E18",
+        "#4FC3F7",
+        "#091410",
+        "#5ED3A8"
+      ],
+      "iconCount": 0,
+      "hasWallpaper": true,
+      "wallpaperCount": 2,
+      "sizeKb": 20,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/night-highway-wallpapers.zip"
+    },
+    {
+      "id": "stealth-black",
+      "type": "bundle",
+      "name": "أيقونات بلاك",
+      "subtitle": "ألبوم متكامل · داكن مطفي فخم",
+      "description": "8 أيقونات سوداء مطفية بحواف فضية دقيقة مع خلفية أوبسيديان داكنة غير عاكسة للقيادة الليلية.",
+      "accentColor": "#94A3B8",
+      "previewColors": [
+        "#040507",
+        "#16191E",
+        "#94A3B8",
+        "#F8FAFC"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 23,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/stealth-black.zip"
+    },
+    {
+      "id": "crystal-glass",
+      "type": "bundle",
+      "name": "تيم زجاجي",
+      "subtitle": "ألبوم متكامل · شفافية زجاجية",
+      "description": "8 أيقونات بتأثير الزجاج المصنفر واللمعان الجليدي مع خلفية زجاجية سماوية هادئة.",
+      "accentColor": "#7DD3FC",
+      "previewColors": [
+        "#080F1A",
+        "#0F2030",
+        "#7DD3FC",
+        "#FFFFFF"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 25,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/crystal-glass.zip"
+    },
+    {
+      "id": "carbon-fiber",
+      "type": "bundle",
+      "name": "تيم كربون فايبر",
+      "subtitle": "ألبوم متكامل · رياضي بنسيج الكربون",
+      "description": "8 أيقونات فولاذية بلمسات حمراء رياضية مع خلفية كربون فايبر منسوجة لشاشة السيارة.",
+      "accentColor": "#EF4444",
+      "previewColors": [
+        "#08090C",
+        "#1E2228",
+        "#EF4444",
+        "#F59E0B"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 121,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/carbon-fiber.zip"
+    },
+    {
+      "id": "silk-rose",
+      "type": "bundle",
+      "name": "وردي حريري ناعم",
+      "subtitle": "ألبوم متكامل · طابع ناعم وأنيق",
+      "description": "8 أيقونات وردية حريرية ناعمة بلمعة لؤلؤية مع خلفية متدرجة دافئة.",
+      "accentColor": "#F9A8D4",
+      "previewColors": [
+        "#0E0810",
+        "#24101E",
+        "#F9A8D4",
+        "#FEF3C7"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 24,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/silk-rose.zip"
+    }
+  ]
+}

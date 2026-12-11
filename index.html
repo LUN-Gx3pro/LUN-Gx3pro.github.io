@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B0D0E">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="LUN-Gx3pro — أندرويد أوتو لشاشة سيارتك">
-<meta property="og:description" content="تطبيق مستقل مفتوح المصدر يعمل على هاتفك لإظهار أندرويد أوتو على شاشة السيارة. ليس منتجاً رسمياً لأي شركة سيارات.">
+<meta property="og:description" content="تطبيق مستقل مفتوح المصدر يعمل على هاتفك لإظهار أندرويد أوتو على شاشة السيارة مع عداد CVT وشاشة قرآن محسّنة ومعالج إعداد تفاعلي.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lun-gx3pro.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='80' fill='%230B0D0E'/%3E%3Cpath d='M170.6%2037Q200%2020%20229.4%2037L309.1%2083Q338.6%20100%20338.6%20134L338.6%20226Q338.6%20260%20309.1%20277L229.4%20323Q200%20340%20170.6%20323L90.9%20277Q61.4%20260%2061.4%20226L61.4%20134Q61.4%20100%2090.9%2083Z' transform='translate(0 20)' fill='none' stroke='%234DE8A8' stroke-width='22' stroke-linejoin='round'/%3E%3Cpath d='M158 140V206H216' transform='translate(0 20)' fill='none' stroke='%233C9BFF' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -26,74 +26,117 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.75;font-size:16px;overflow-x:hidden;
-  background-image:radial-gradient(900px 480px at 85% -8%,rgba(60,155,255,.13),transparent 60%),radial-gradient(900px 520px at 8% 4%,rgba(77,232,168,.12),transparent 60%);
-  background-repeat:no-repeat}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  line-height:1.75;font-size:16px;overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 480px at 85% -8%,rgba(60,155,255,.13),transparent 60%),
+    radial-gradient(900px 520px at 8% 4%,rgba(77,232,168,.12),transparent 60%);
+  background-repeat:no-repeat;
+}
 a{color:var(--mint);text-decoration:none}
 a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
 img,svg{max-width:100%}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-section{padding:72px 0}
+section{padding:68px 0}
 h1,h2,h3{line-height:1.3;margin:0 0 .4em}
 h2{font-size:clamp(1.55rem,3.2vw,2.15rem);font-weight:800}
 h3{font-size:1.12rem;font-weight:700}
 p{margin:0 0 1em}
 .kicker{display:inline-block;color:var(--mint);font-weight:700;font-size:.85rem;letter-spacing:.04em;margin-bottom:.5rem}
-.lead{color:var(--muted);max-width:62ch}
+.lead{color:var(--muted);max-width:64ch}
 .grad{background:linear-gradient(90deg,var(--green) 0 48%,var(--blue) 52% 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- nav ---------- */
-header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,13,14,.72);border-bottom:1px solid var(--line-2);padding-top:env(safe-area-inset-top,0)}
-.nav .wrap{display:flex;align-items:center;gap:20px;min-height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);font-size:1.1rem}
+header.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(11,13,14,.76);border-bottom:1px solid var(--line-2);
+  padding-top:env(safe-area-inset-top,0);
+}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);font-size:1.1rem;white-space:nowrap}
 .brand:hover{text-decoration:none}
-.brand svg{width:34px;height:auto}
-.nav nav{margin-inline-start:auto;display:flex;gap:4px;flex-wrap:wrap}
-.nav nav a{color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:600;font-size:.95rem}
+.brand svg{width:34px;height:auto;flex:none}
+.nav nav{margin-inline-start:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.nav nav a{color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:600;font-size:.93rem;white-space:nowrap}
 .nav nav a:hover{color:var(--text);background:rgba(255,255,255,.05);text-decoration:none}
-@media (max-width:760px){.nav nav a:not(.nav-cta){display:none}}
+@media (max-width:820px){.nav nav a:not(.nav-cta){display:none}}
 .nav-cta{background:linear-gradient(90deg,rgba(77,232,168,.18),rgba(60,155,255,.18));color:var(--text)!important;border:1px solid var(--line)}
 
 /* ---------- hero ---------- */
-.hero{padding:56px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero{padding:52px 0 38px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:center}
 @media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-logo{order:-1}}
-.hero h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800}
-.hero .lead{font-size:1.08rem}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.hero h1{font-size:clamp(2rem,5.2vw,3.35rem);font-weight:800}
+.hero .lead{font-size:1.06rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
 .badge{border:1px solid var(--line);background:rgba(94,211,168,.07);color:var(--text);padding:4px 12px;border-radius:999px;font-size:.84rem;font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:14px;font-family:inherit;font-size:1.02rem;font-weight:800;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;color:#04130D;background:linear-gradient(90deg,var(--green),#46C7C9 50%,var(--blue));box-shadow:0 8px 28px rgba(60,155,255,.25)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:50px;padding:12px 22px;border-radius:14px;font-family:inherit;
+  font-size:1rem;font-weight:800;border:1px solid transparent;cursor:pointer;
+  transition:transform .15s,box-shadow .15s,background .15s;
+  color:#04130D;background:linear-gradient(90deg,var(--green),#46C7C9 50%,var(--blue));
+  box-shadow:0 8px 28px rgba(60,155,255,.25);
+}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(77,232,168,.3);text-decoration:none}
 .btn:active{transform:translateY(0)}
 .btn.ghost{background:transparent;color:var(--text);border-color:var(--line);box-shadow:none}
 .btn.ghost:hover{background:rgba(255,255,255,.05)}
-.btn small{font-weight:600;opacity:.8;font-size:.78rem}
-.hero-note{color:var(--faint);font-size:.85rem;margin-top:12px}
+.hero-note{color:var(--faint);font-size:.86rem;margin-top:12px}
 
 .hero-logo{display:flex;justify-content:center}
-.logo-box{width:min(520px,100%);padding:10px;border-radius:28px;background:radial-gradient(closest-side,rgba(60,155,255,.10),transparent 70%)}
+.logo-box{width:min(480px,100%);padding:10px;border-radius:28px;background:radial-gradient(closest-side,rgba(60,155,255,.11),transparent 70%)}
 .logo{display:block;width:100%;height:auto;cursor:pointer;overflow:visible}
 .logo .arc{fill:none;stroke-linecap:round;stroke-dasharray:11 89;animation:run 7s linear infinite}
 .logo .arc.b{animation-delay:-3.5s}
 @keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 .logo-caption{text-align:center;color:var(--faint);font-size:.82rem;margin-top:6px}
 
-.notice{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(77,232,168,.08),rgba(60,155,255,.07));color:var(--muted);font-size:.95rem}
+.notice{
+  display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-radius:16px;
+  border:1px solid var(--line);background:linear-gradient(90deg,rgba(77,232,168,.08),rgba(60,155,255,.07));
+  color:var(--muted);font-size:.95rem;
+}
 .notice .ni{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid var(--line);font-size:1.1rem}
 .notice b{color:var(--text)}
 .notice p{margin:0}
 
-/* ---------- features ---------- */
+/* ---------- cards & grids ---------- */
 .grid{display:grid;gap:16px}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.g3,.g2{grid-template-columns:1fr}}
 .card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line-2);border-radius:var(--radius);padding:22px}
-.feature .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:linear-gradient(135deg,rgba(77,232,168,.18),rgba(60,155,255,.18));border:1px solid var(--line);margin-bottom:12px}
-.feature p{color:var(--muted);margin:0;font-size:.97rem}
+.feature .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;
+  background:linear-gradient(135deg,rgba(77,232,168,.18),rgba(60,155,255,.18));
+  border:1px solid var(--line);margin-bottom:12px;
+}
+.feature p{color:var(--muted);margin:0;font-size:.95rem}
+.tag-new{
+  display:inline-block;margin-inline-start:6px;padding:2px 8px;border-radius:999px;
+  font-size:.72rem;font-weight:800;color:#04130D;background:var(--green);vertical-align:middle;
+}
+
+/* ---------- onboarding strip ---------- */
+.wizard-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:24px}
+@media (max-width:980px){.wizard-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.wizard-grid{grid-template-columns:repeat(2,1fr)}}
+.w-step{
+  background:var(--card);border:1px solid var(--line-2);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.w-num{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;font-size:.84rem;color:#04130D;background:linear-gradient(135deg,var(--green),var(--blue));
+}
+.w-step b{font-size:.95rem;color:var(--text)}
+.w-step span{font-size:.84rem;color:var(--muted);line-height:1.5}
 
 /* ---------- download ---------- */
 .dl{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:26px}
@@ -103,7 +146,7 @@ header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-b
 .rel-meta b{color:var(--text)}
 .hash{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:.74rem;color:var(--muted);background:rgba(0,0,0,.35);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;word-break:break-all;margin-top:14px}
 .notes{margin:14px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.93rem}
-.notes li{position:relative;padding-inline-start:18px;margin-bottom:4px}
+.notes li{position:relative;padding-inline-start:18px;margin-bottom:5px}
 .notes li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--mint)}
 .steps{counter-reset:s;margin:0;padding:0;list-style:none}
 .steps li{counter-increment:s;position:relative;padding-inline-start:44px;margin-bottom:14px;color:var(--muted)}
@@ -111,6 +154,13 @@ header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-b
 .steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#04130D;background:linear-gradient(135deg,var(--green),var(--blue))}
 .skeleton{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
+.gpl-box{
+  margin-top:20px;padding:16px 20px;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;
+}
+.gpl-box p{margin:0;color:var(--muted);font-size:.93rem}
+.gpl-box strong{color:var(--text)}
 
 /* ---------- security ---------- */
 .sec-card{padding:0;overflow:hidden;border-color:var(--line)}
@@ -125,12 +175,12 @@ header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-b
 @media (max-width:700px){.spec div:nth-child(odd){border-inline-end:0}}
 .spec dt{color:var(--muted);font-size:.93rem}
 .spec dd{margin:0;font-weight:700;text-align:end}
-.ok{color:var(--green)} .warn{color:#FFD54F}
+.ok{color:var(--green)}
 details{border-bottom:1px solid var(--line-2)}
 details:last-child{border-bottom:0}
 summary{cursor:pointer;list-style:none;padding:16px 24px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"＋";color:var(--mint);font-size:1.2rem;transition:transform .2s}
+summary::after{content:"＋";color:var(--mint);font-size:1.2rem}
 details[open] summary::after{content:"－"}
 summary:hover{background:rgba(255,255,255,.03)}
 .det-body{padding:0 24px 20px;color:var(--muted);font-size:.95rem}
@@ -141,46 +191,68 @@ td code,.det-body code{font-family:ui-monospace,Menlo,Consolas,monospace;directi
 .table-scroll{overflow-x:auto;border:1px solid var(--line-2);border-radius:12px}
 .callout{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,213,79,.28);background:rgba(255,213,79,.06);color:#EADFB0;font-size:.93rem}
 
-/* ---------- themes gallery ---------- */
+/* ---------- themes studio ---------- */
 .studio{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;margin-top:26px;align-items:start}
 @media (max-width:960px){.studio{grid-template-columns:1fr}}
 .screen-wrap{position:relative;border-radius:26px;padding:10px;background:#050607;border:1px solid var(--line-2);box-shadow:0 30px 80px rgba(0,0,0,.55)}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-.screen-wrap.ambient::after{content:"";position:absolute;inset:0;border-radius:26px;padding:7px;pointer-events:none;
+.screen-wrap.ambient::after{
+  content:"";position:absolute;inset:0;border-radius:26px;padding:7px;pointer-events:none;
   background:conic-gradient(from var(--ang),#00E5FF,#5ED3A8,#AA00FF,#FF4081,#FFC400,#00E5FF);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-  filter:blur(5px) saturate(1.25);animation:spin 6s linear infinite}
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  filter:blur(5px) saturate(1.25);animation:spin 6s linear infinite;
+}
 .screen-wrap.ambient.theme-ambient::after{background:var(--t-accent);animation:none;opacity:.8}
 @keyframes spin{to{--ang:360deg}}
-.screen{--t-bg:#0B0D0E;--t-accent:#5ED3A8;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--t-bg);color:#E8EEF2;display:grid;grid-template-rows:auto 1fr auto;padding:3.2% 3.6%;gap:2.4%;transition:background .35s}
-.screen::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 0%,color-mix(in srgb,var(--t-accent) 20%,transparent),transparent 70%);pointer-events:none;transition:background .35s}
-.s-top{display:flex;align-items:center;gap:2%;font-size:clamp(.55rem,1.5vw,.85rem);position:relative}
-.s-top b{color:var(--t-accent);letter-spacing:.03em}
-.s-dot{width:.7em;height:.7em;border-radius:50%;background:#22C55E;box-shadow:0 0 8px #22C55E;margin-inline-start:auto}
+.screen{
+  --t-bg:#0B0D0E;--t-accent:#5ED3A8;
+  position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
+  background:var(--t-bg);color:#E8EEF2;
+  display:grid;grid-template-rows:auto 1fr auto;padding:3.2% 3.6%;gap:2.4%;
+  transition:background .35s;
+}
+.screen::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 28%,transparent 72%,rgba(0,0,0,.62) 100%),
+    radial-gradient(60% 70% at 85% 0%,color-mix(in srgb,var(--t-accent) 20%,transparent),transparent 70%);
+  pointer-events:none;transition:background .35s;
+}
+.s-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-size:clamp(.55rem,1.4vw,.84rem);position:relative}
+.s-top .s-car-id{grid-column:2;text-align:center;color:rgba(255,255,255,.88);font-weight:800;letter-spacing:.08em;text-shadow:0 1px 4px rgba(0,0,0,.8);white-space:nowrap}
+.s-top .s-brand{color:var(--t-accent);font-weight:800}
+.s-top .s-right{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.s-dot{width:.7em;height:.7em;border-radius:50%;background:#22C55E;box-shadow:0 0 8px #22C55E}
 .s-mid{display:grid;grid-template-columns:1.1fr 1fr;gap:3%;align-items:center;position:relative;min-height:0}
 .s-clock{display:flex;flex-direction:column;align-items:flex-start;gap:.2em;min-width:0}
-.s-time{font-size:clamp(1.6rem,6.2vw,4.2rem);font-weight:800;line-height:1;color:#fff;letter-spacing:.02em;font-variant-numeric:tabular-nums;direction:ltr}
-.s-date{color:#9FB0B8;font-size:clamp(.5rem,1.35vw,.8rem)}
+.s-time{font-size:clamp(1.6rem,6.2vw,4.1rem);font-weight:800;line-height:1;color:#fff;letter-spacing:.02em;font-variant-numeric:tabular-nums;direction:ltr;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.s-date{color:#C4CCD0;font-size:clamp(.5rem,1.3vw,.78rem);text-shadow:0 1px 4px rgba(0,0,0,.7)}
 .s-clock.compact .s-time{font-size:clamp(1rem,3.2vw,2.1rem);color:var(--t-accent)}
-.s-clock svg{width:min(78%,150px);height:auto;display:none}
+.s-clock svg{width:min(78%,145px);height:auto;display:none}
 .s-clock.analog .s-time{display:none}
 .s-clock.analog svg{display:block}
 .s-cards{display:grid;gap:5%}
-.s-card{background:rgba(255,255,255,.045);border:1px solid color-mix(in srgb,var(--t-accent) 30%,transparent);border-radius:12px;padding:6% 7%;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:clamp(.5rem,1.3vw,.8rem);transition:border-color .35s}
-.s-card b{font-size:clamp(.8rem,2.2vw,1.35rem);color:var(--t-accent)}
+.s-card{background:rgba(15,20,22,.74);border:1px solid #384147;border-radius:12px;padding:6% 7%;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:clamp(.5rem,1.3vw,.8rem)}
+.s-card b{font-size:clamp(.8rem,2.1vw,1.3rem);color:var(--t-accent)}
 .s-tiles{display:flex;gap:1.6%;position:relative}
-.s-tile{flex:1;border-radius:10px;padding:2% 0;text-align:center;font-size:clamp(.5rem,1.3vw,.78rem);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
-.s-tile:first-child{background:color-mix(in srgb,var(--t-accent) 24%,transparent);border-color:color-mix(in srgb,var(--t-accent) 55%,transparent)}
-.tools{display:grid;gap:18px}
-.tool h3{margin-bottom:10px;font-size:1rem;color:var(--text)}
+.s-tile{flex:1;border-radius:10px;padding:2% 0;text-align:center;font-size:clamp(.48rem,1.25vw,.76rem);background:rgba(15,20,22,.76);border:1px solid #384147}
+.s-tile:first-child{background:color-mix(in srgb,var(--t-accent) 26%,rgba(15,20,22,.85));border-color:color-mix(in srgb,var(--t-accent) 65%,transparent)}
+.tools{display:grid;gap:16px}
+.tool h3{margin-bottom:8px;font-size:.98rem;color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--text);font-family:inherit;font-weight:600;font-size:.93rem;cursor:pointer;transition:border-color .15s,background .15s}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:7px 12px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--text);font-family:inherit;font-weight:600;font-size:.9rem;cursor:pointer;transition:border-color .15s,background .15s}
 .chip:hover{background:rgba(255,255,255,.07)}
 .chip[aria-pressed="true"]{border-color:var(--mint);background:rgba(94,211,168,.12)}
-.sw{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
-.hue{width:100%;accent-color:var(--mint);height:34px}
+.sw{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
+.hue{width:100%;accent-color:var(--mint);height:32px}
 .hue-bar{height:10px;border-radius:999px;background:linear-gradient(90deg,hsl(0 80% 61%),hsl(60 80% 61%),hsl(120 80% 61%),hsl(180 80% 61%),hsl(240 80% 61%),hsl(300 80% 61%),hsl(360 80% 61%));margin-bottom:2px}
-.hint{color:var(--faint);font-size:.84rem;margin:8px 0 0}
+.hint{color:var(--faint);font-size:.83rem;margin:8px 0 0}
+.car-input{
+  width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);
+  background:rgba(0,0,0,.38);color:var(--text);font-family:inherit;font-size:.94rem;font-weight:700;
+}
+.car-input:focus{outline:none;border-color:var(--mint)}
 .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
 @media (max-width:700px){.thumbs{grid-template-columns:repeat(2,1fr)}}
 .thumb{cursor:pointer;border:1px solid var(--line-2);border-radius:16px;padding:10px;background:var(--card);font-family:inherit;color:var(--text);text-align:center;transition:transform .15s,border-color .15s}
@@ -191,10 +263,24 @@ td code,.det-body code{font-family:ui-monospace,Menlo,Consolas,monospace;directi
 .thumb i::after{content:"";position:absolute;inset:60% 10% 12% 10%;border-radius:6px;background:currentColor;opacity:.28}
 .thumb span{font-weight:700;font-size:.93rem}
 .thumb small{display:block;color:var(--faint);font-size:.78rem}
-.skin-row{margin-top:22px}
-.skin{display:flex;gap:16px;align-items:center}
-.skin svg{width:150px;flex:none}
-@media (max-width:620px){.skin{flex-direction:column;text-align:center}}
+
+/* ---------- suggest form ---------- */
+.sform{display:grid;gap:14px;margin-top:22px}
+.sform-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:680px){.sform-grid{grid-template-columns:1fr}}
+.field{display:grid;gap:6px}
+.field label{font-size:.9rem;font-weight:700;color:var(--text)}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);
+  background:rgba(0,0,0,.35);color:var(--text);font-family:inherit;font-size:.96rem;
+  transition:border-color .15s,background .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--mint);background:rgba(0,0,0,.5)}
+.field textarea{min-height:110px;resize:vertical}
+.sform-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sform-status{font-size:.93rem;font-weight:700}
+.sform-status.ok{color:var(--green)}
+.sform-status.err{color:#FF6B6B}
 
 /* ---------- faq / footer ---------- */
 .faq details{background:var(--card);border:1px solid var(--line-2);border-radius:14px;margin-bottom:10px}
@@ -208,6 +294,24 @@ footer a{color:var(--muted)}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+    /* ---------- packs hub ---------- */
+    .pack-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .packs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin-top:20px}
+    .pack-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:20px;border-radius:18px;background:rgba(21,26,29,.88);border:1px solid var(--border);transition:transform .2s,border-color .2s}
+    .pack-card:hover{transform:translateY(-2px);border-color:rgba(94,211,168,.4)}
+    .pack-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .pack-badge{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(94,211,168,.12);color:var(--mint);border:1px solid rgba(94,211,168,.28)}
+    .pack-swatches{display:flex;gap:5px}
+    .pack-swatches i{width:14px;height:14px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.2)}
+    .pack-card h3{margin:6px 0 2px;font-size:1.1rem}
+    .pack-sub{font-size:.83rem;color:var(--mint);margin:0 0 8px}
+    .pack-desc{font-size:.9rem;color:var(--muted);line-height:1.6;margin:0}
+    .pack-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.78rem;color:var(--muted)}
+    .pack-meta span{padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--border)}
+    .pack-guide{margin-top:20px;padding:16px 18px;border-radius:16px;background:rgba(15,19,21,.72);border:1px dashed var(--border);font-size:.9rem;color:var(--muted);line-height:1.7}
+    .pack-guide strong{color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -215,15 +319,18 @@ footer a{color:var(--muted)}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="LUN-Gx3pro — الرئيسية">
-      <svg viewBox="10 10 380 340" aria-hidden="true"><path d="M170.6 37Q200 20 229.4 37L309.1 83Q338.6 100 338.6 134L338.6 226Q338.6 260 309.1 277L229.4 323Q200 340 170.6 323L90.9 277Q61.4 260 61.4 226L61.4 134Q61.4 100 90.9 83Z" fill="none" stroke="url(#gShell)" stroke-width="26" stroke-linejoin="round"/><path d="M158 140V206H216" fill="none" stroke="url(#gShell)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="10 10 380 340" aria-hidden="true"><path d="M170.6 37Q200 20 229.4 37L309.1 83Q338.6 100 338.6 134L338.6 226Q338.6 260 309.1 277L229.4 323Q200 340 170.6 323L90.9 277Q61.4 260 61.4 226L61.4 134Q61.4 100 90.9 83Z" fill="none" stroke="#4DE8A8" stroke-width="26" stroke-linejoin="round"/><path d="M158 140V206H216" fill="none" stroke="#3C9BFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
       LUN-Gx3pro
     </a>
     <nav aria-label="التنقل الرئيسي">
       <a href="#features">المزايا</a>
-      <a href="#security">الأمان</a>
+      <a href="#wizard">الإعداد السريع</a>
       <a href="#themes">الثيمات</a>
+      <a href="#packs">الحزم والخلفيات</a>
+      <a href="#security">الأمان</a>
       <a href="#faq">أسئلة</a>
-      <a class="nav-cta" href="#download">تحميل</a>
+      <a href="#suggest">الاقتراحات</a>
+      <a class="nav-cta" href="#download">تحميل v1.7.13</a>
     </nav>
   </div>
 </header>
@@ -234,27 +341,28 @@ footer a{color:var(--muted)}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker">مفتوح المصدر · GPL-3.0</span>
+      <span class="kicker">إصدار مستقر جديد · مفتوح المصدر GPL-3.0</span>
       <h1>أندرويد أوتو على شاشة سيارتك <span class="grad">بلا جهاز إضافي</span></h1>
-      <p class="lead">LUN-Gx3pro يحوّل هاتفك إلى وحدة رأس لأندرويد أوتو، ويرسله إلى الشاشة الأصلية للسيارة عبر CarbitLink أو EasyConnection أو QDLink — لاسلكياً بـ Wi-Fi Direct أو بكابل USB.</p>
+      <p class="lead">LUN-Gx3pro يحوّل هاتفك إلى وحدة رأس متكاملة لأندرويد أوتو، ويرسله إلى الشاشة الأصلية لسيارتك عبر CarbitLink أو EasyConnection أو QDLink — لاسلكياً عبر Wi-Fi Direct أو بكابل USB، مع معالج إعداد ذكي وعدّاد CVT وشاشة قرآن محسّنة.</p>
       <div class="badges">
         <span class="badge">تطبيق مستقل (لانشر)</span>
         <span class="badge">أندرويد 10+</span>
-        <span class="badge">لاسلكي أو كابل</span>
-        <span class="badge">شاشة رئيسية · قرآن · راديو</span>
-        <span class="badge">مساعد صوتي</span>
+        <span class="badge">لاسلكي أو USB</span>
+        <span class="badge">معالج إعداد 6 خطوات</span>
+        <span class="badge">عداد CVT و OBD-II</span>
+        <span class="badge">قرآن · راديو · YouTube Kids</span>
       </div>
       <div class="cta-row">
-        <a class="btn" id="dl-btn" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" rel="noopener">
-          <span aria-hidden="true">⬇</span><span id="dl-label">تحميل آخر نسخة</span>
+        <a class="btn" id="dl-btn" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener">
+          <span aria-hidden="true">⬇</span><span id="dl-label">تحميل آخر نسخة مستقرة</span>
         </a>
-        <a class="btn ghost" href="#security">البطاقة التقنية للأمان</a>
+        <a class="btn ghost" href="#themes">جرّب واجهة السيارة</a>
       </div>
-      <p class="hero-note" id="hero-note">يُجلب رابط آخر إصدار تلقائياً من مستودع الإصدارات الرسمي.</p>
+      <p class="hero-note" id="hero-note">يُجلب رابط آخر إصدار رسمي تلقائياً من مستودع LUN-Gx3pro-Releases.</p>
     </div>
     <div class="hero-logo">
       <div class="logo-box">
-        <svg class="logo" id="logo" viewBox="-24 -24 448 408" role="img" aria-label="شعار LUN-Gx3pro الأصلي: سداسي نيون بداخله شاشة وحرف L وإشارة لاسلكية، أخضر يساراً وأزرق يميناً">
+        <svg class="logo" id="logo" viewBox="-24 -24 448 408" role="img" aria-label="شعار LUN-Gx3pro">
           <defs>
             <linearGradient id="gShell" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="360" y2="0">
               <stop offset="0" stop-color="#4DE8A8"/><stop offset=".47" stop-color="#4DE8A8"/>
@@ -309,7 +417,7 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <div class="notice" role="note">
       <div class="ni" aria-hidden="true">ℹ️</div>
-      <p><b>ما هو LUN-Gx3pro؟</b> تطبيق (لانشر) مستقل يعمل على <b>هاتفك</b> ويرسل الصورة إلى شاشة السيارة؛ لا يُثبَّت على السيارة ولا يعدّل برمجياتها. هو <b>ليس منتجاً رسمياً</b> ولا تابعاً لأي شركة سيارات (ومنها Geely) أو لـ Google، وشعاره تصميم خاص بالمشروع لا علاقة له بشعار أي علامة تجارية. أسماء الشركات والعلامات التجارية في هذه الصفحة للإشارة إلى التوافق فقط وتعود لأصحابها.</p>
+      <p><b>ما هو LUN-Gx3pro؟</b> تطبيق (لانشر) مستقل يعمل على <b>هاتفك</b> ويرسل الصورة إلى شاشة السيارة؛ لا يُثبَّت على السيارة ولا يعدّل برمجياتها. هو <b>ليس منتجاً رسمياً</b> ولا تابعاً لأي شركة سيارات (ومنها Geely أو Livan) أو لـ Google، وشعاره تصميم خاص بالمشروع. أسماء الشركات والعلامات التجارية في هذه الصفحة للإشارة إلى التوافق فقط وتعود لأصحابها.</p>
     </div>
   </div>
 </section>
@@ -317,33 +425,74 @@ footer a{color:var(--muted)}
 <!-- ================= FEATURES ================= -->
 <section id="features">
   <div class="wrap">
-    <span class="kicker">ماذا يقدّم</span>
+    <span class="kicker">مميزات الإصدار المستقر v1.7.13</span>
     <h2>كل ما تحتاجه على شاشة السيارة</h2>
-    <p class="lead">الهاتف هو الوحدة الرئيسية. تُرسل الصورة إلى شاشة السيارة، وتعود اللمسات إلى أندرويد أوتو.</p>
+    <p class="lead">الهاتف هو الوحدة الرئيسية. تُرسل الصورة بدقة عالية إلى شاشة السيارة، وتعود اللمسات مباشرة إلى أندرويد أوتو.</p>
     <div class="grid g3" style="margin-top:26px">
-      <article class="card feature reveal"><div class="ico">🚗</div><h3>أندرويد أوتو كامل</h3><p>مصافحة TLS حقيقية وجلسة فيديو H.264 حيّة: الخرائط، الموسيقى، الرسائل وغيرها على شاشة السيارة.</p></article>
-      <article class="card feature reveal"><div class="ico">📶</div><h3>لاسلكي أو بالكابل</h3><p>اتصال Wi-Fi Direct يتذكّر سيارتك ويعيد الاتصال تلقائياً، أو كابل USB. التبديل بينهما دون إعادة تشغيل أندرويد أوتو.</p></article>
-      <article class="card feature reveal"><div class="ico">📱</div><h3>مرآة الهاتف</h3><p>اعكس شاشة هاتفك إلى السيارة مع إعادة اللمس، لأي تطبيق ليس من تطبيقات أندرويد أوتو.</p></article>
-      <article class="card feature reveal"><div class="ico">🧭</div><h3>شاشة رئيسية للسيارة</h3><p>ساعة وتاريخ وطقس وبطارية الهاتف وما يُشغَّل الآن وعدّاد سرعة GPS، مع بلاطات وصول سريع.</p></article>
-      <article class="card feature reveal"><div class="ico">📖</div><h3>قرآن وراديو ومواقيت</h3><p>مشغّل قرآن مع مفضلة بلمسة واحدة، وراديو إنترنت، ومواقيت الصلاة — دون إضاءة شاشة الهاتف.</p></article>
-      <article class="card feature reveal"><div class="ico">🎙️</div><h3>مساعد صوتي</h3><p>أوامر مثل «افتح الراديو» و«أغلق القرآن» و«أغلق أندرويد أوتو»، وكلمة تنبيه، ووضع محلي أو عبر Gemini.</p></article>
+      <article class="card feature reveal">
+        <div class="ico">🚗</div>
+        <h3>أندرويد أوتو كامل + مرآة الهاتف</h3>
+        <p>مصافحة TLS حقيقية وبث فيديو H.264 حيّ للخرائط والموسيقى والرسائل، مع وضع مرآة الهاتف لعكس أي تطبيق آخر باللمس.</p>
+      </article>
+      <article class="card feature reveal">
+        <div class="ico">⚙️</div>
+        <h3>عداد CVT وقراءات OBD-II <span class="tag-new">جديد</span></h3>
+        <p>لوحة قيادة مخصصة لسيارات ليفان وجيلي الأوتوماتيك مع مؤشر P R N D S وعدّاد سرعة واسع 0–220 km/h وقراءات OBD-II الحية.</p>
+      </article>
+      <article class="card feature reveal">
+        <div class="ico">📖</div>
+        <h3>قرآن وراديو و YouTube Kids <span class="tag-new">محسّن</span></h3>
+        <p>عرض السور في شبكة واضحة (عمودين × 4 صفوف) بالاسم الكامل دون اختصار، مع راديو الإنترنت ومواقيت الصلاة و YouTube Kids.</p>
+      </article>
+      <article class="card feature reveal">
+        <div class="ico">☀️</div>
+        <h3>وضوح نهاري وخلفيات 21:9 <span class="tag-new">جديد</span></h3>
+        <p>3 خلفيات مدمجة بدقة عريضة وتدرّج شفاف عند الحواف لوضوح ممتاز تحت أشعة الشمس، مع اسم هوية سيارتك أعلى منتصف الشاشة.</p>
+      </article>
+      <article class="card feature reveal">
+        <div class="ico">📶</div>
+        <h3>لاسلكي Wi-Fi Direct أو كابل USB</h3>
+        <p>اتصال لاسلكي يتذكّر سيارتك ويعيد الاتصال تلقائياً فور الركوب، مع شاشة هاتف رئيسية مبسطة ومؤشرات البلوتوث والواي فاي والـ GPS.</p>
+      </article>
+      <article class="card feature reveal">
+        <div class="ico">🎙️</div>
+        <h3>مساعد صوتي + سكن النيون</h3>
+        <p>أوامر صوتية سريعة لفتح الراديو أو القرآن أو أندرويد أوتو، مع وضع محلي أو عبر Gemini وشعار نيون يتفاعل مع الصوت.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ONBOARDING WIZARD ================= -->
+<section id="wizard" style="background:linear-gradient(180deg,transparent,rgba(15,19,21,.6),transparent)">
+  <div class="wrap">
+    <span class="kicker">تخصيص فوري</span>
+    <h2>معالج الإعداد الأولي في 6 خطوات</h2>
+    <p class="lead">عند فتح التطبيق لأول مرة (أو من الإعدادات في أي وقت) يجهّز لك المعالج شاشة السيارة في أقل من دقيقة.</p>
+    <div class="wizard-grid">
+      <div class="w-step reveal"><div class="w-num">1</div><b>نوع السيارة</b><span>اختر Geely أو Livan أو Coolray أو SuperMax.</span></div>
+      <div class="w-step reveal"><div class="w-num">2</div><b>ناقل الحركة</b><span>أوتوماتيك CVT (تفعيل عداد CVT) أو يدوي.</span></div>
+      <div class="w-step reveal"><div class="w-num">3</div><b>هوية الشاشة</b><span>اكتب الاسم الذي يظهر أعلى منتصف شاشة السيارة.</span></div>
+      <div class="w-step reveal"><div class="w-num">4</div><b>المظهر والخلفية</b><span>اختر الثيم، اللون المخصص، وإحدى الخلفيات الثلاث.</span></div>
+      <div class="w-step reveal"><div class="w-num">5</div><b>بلاطات الشاشة</b><span>أظهر أو أخفِ القرآن، الراديو، الخرائط، YouTube.</span></div>
+      <div class="w-step reveal"><div class="w-num">6</div><b>الصلاحيات</b><span>قائمة تحقق ذكية لتفعيل الموقع والإشعارات بلمسة.</span></div>
     </div>
   </div>
 </section>
 
 <!-- ================= DOWNLOAD ================= -->
-<section id="download" style="background:linear-gradient(180deg,transparent,rgba(15,19,21,.7),transparent)">
+<section id="download">
   <div class="wrap">
     <span class="kicker">التحميل</span>
     <h2>آخر نسخة مستقرة</h2>
-    <p class="lead">الملف يُنزَّل مباشرة من مستودع الإصدارات الرسمي <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" rel="noopener">LUN-Gx3pro-Releases</a> على GitHub.</p>
+    <p class="lead">الملف يُنزَّل مباشرة من مستودع الإصدارات الرسمي <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener">LUN-Gx3pro-Releases</a> على GitHub.</p>
     <div class="dl">
       <div class="card dl-main reveal">
         <h3 id="rel-title" class="skeleton">جارٍ جلب آخر إصدار…</h3>
         <div class="rel-meta" id="rel-meta"></div>
         <div class="cta-row">
-          <a class="btn" id="dl-btn-2" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" rel="noopener"><span aria-hidden="true">⬇</span><span id="dl-label-2">تحميل APK</span></a>
-          <a class="btn ghost" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" rel="noopener">كل الإصدارات</a>
+          <a class="btn" id="dl-btn-2" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener"><span aria-hidden="true">⬇</span><span id="dl-label-2">تحميل APK</span></a>
+          <a class="btn ghost" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener">كل الإصدارات</a>
         </div>
         <div class="hash" id="rel-hash" hidden></div>
         <ul class="notes" id="rel-notes" aria-label="ملاحظات الإصدار"></ul>
@@ -351,116 +500,18 @@ footer a{color:var(--muted)}
       <div class="card reveal">
         <h3>خطوات التثبيت والتشغيل</h3>
         <ol class="steps">
-          <li><b>نزّل الملف</b> ثم اسمح لمتصفحك بتثبيت التطبيقات من مصادر غير معروفة عند طلب الأندرويد.</li>
-          <li><b>افتح التطبيق</b> وامنحه الإشعارات والموقع والميكروفون عند الطلب.</li>
-          <li><b>فعّل وضع المطوّر في أندرويد أوتو:</b> افتح إعداداته واضغط على «الإصدار» عشر مرات.</li>
-          <li>اضغط <b>«تشغيل خادم وحدة الرأس»</b> داخل التطبيق.</li>
-          <li><b>اتصل:</b> لاسلكياً (اختر سيارتك وأبقِ شاشتها على صفحة ربط الهاتف) أو بكابل USB واختر LUN-Gx3pro مع «دائماً».</li>
+          <li><b>نزّل ملف APK</b> واسمح لمتصفحك بتثبيت التطبيقات من مصادر غير معروفة عند طلب الأندرويد.</li>
+          <li><b>أكمل معالج الإعداد (6 خطوات):</b> اختر سيارتك، ناقل الحركة، هوية الشاشة، الثيم، والصلاحيات الأساسية.</li>
+          <li><b>فعّل وضع المطوّر في أندرويد أوتو:</b> افتح إعداداته واضغط على «الإصدار» عشر مرات ثم فعّل خادم وحدة الرأس.</li>
+          <li><b>في التطبيق:</b> تأكد من إضاءة مؤشرات البلوتوث والواي فاي والـ GPS ثم اضغط زر <b>الاتصال</b>.</li>
+          <li><b>اتصل بالسيارة:</b> لاسلكياً عبر صفحة «ربط الهاتف» أو بكابل USB واختر LUN-Gx3pro مع «دائماً».</li>
         </ol>
       </div>
     </div>
-    <div style="margin-top:20px; padding:14px; border-radius:12px; background:#16191b; color:#f1f3f4; text-align:center; font-size:14px;">
-  <p>تطبيق <strong>LUN-Gx3pro</strong> مفتوح المصدر ومجاني بالكامل تحت رخصة <strong>GNU GPL-3.0</strong>، ومبني على مشاريع <code>osnmoh007/X3Pro</code> و<code>JObersi10/CarAALink</code>.</p>
-  <p>
-    <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases" target="_blank" style="color:#5ed3a8; font-weight:bold;">
-      💻 الكود المصدري العام والإصدارات الرسمية على GitHub
-    </a>
-  </p>
-  <p style="font-size:12px; color:#9aa0a4;">مشروع مستقل من طرف ثالث ولا يتبع لشركات Geely أو Livan أو Google.</p>
-</div>
-  </div>
-</section>
 
-<!-- ================= SECURITY ================= -->
-<section id="security">
-  <div class="wrap">
-    <span class="kicker">الشفافية</span>
-    <h2>البطاقة التقنية للأمان</h2>
-    <p class="lead">ملخّص لما يفعله التطبيق على هاتفك وما يتصل به، مأخوذ من ملف <code>AndroidManifest.xml</code> وملفات البناء في الكود المصدري المفتوح.</p>
-
-    <div class="card sec-card reveal" style="margin-top:26px">
-      <div class="sec-head">
-        <div class="shield" aria-hidden="true">🛡️</div>
-        <div><h3>LUN-Gx3pro — ملف الأمان</h3><p>تحقّق بنفسك: الكود كاملاً متاح للمراجعة.</p></div>
-      </div>
-
-      <dl class="spec" style="margin:0">
-        <div><dt>اسم الحزمة</dt><dd><code>app.x3pro</code></dd></div>
-        <div><dt>الترخيص</dt><dd class="ok">GPL-3.0 — مفتوح المصدر</dd></div>
-        <div><dt>أدنى نسخة أندرويد</dt><dd>10 (API 29)</dd></div>
-        <div><dt>النسخة المستهدفة</dt><dd>أندرويد 14 (API 34)</dd></div>
-        <div><dt>النسخ الاحتياطي (allowBackup)</dt><dd class="ok">معطّل</dd></div>
-        <div><dt>مكتبات التحليلات / تتبّع الأعطال</dt><dd class="ok">لا يوجد في الاعتماديات</dd></div>
-        <div><dt>حساب أو تسجيل دخول للتطبيق</dt><dd class="ok">غير مطلوب</dd></div>
-        <div><dt>الإعلانات</dt><dd class="ok">لا يوجد</dd></div>
-        <div><dt>طبيعة التطبيق</dt><dd>تطبيق مستقل على الهاتف (لانشر)</dd></div>
-        <div><dt>الصلة بشركات السيارات</dt><dd>لا صلة ولا اعتماد رسمي</dd></div>
-        <div><dt>نسخ بيتا</dt><dd>تُحفظ على فرع beta ولا تُنشر هنا</dd></div>
-        <div><dt>مصدر التحديثات</dt><dd>GitHub Releases الرسمي فقط</dd></div>
-      </dl>
-
-      <details>
-        <summary>الصلاحيات ولماذا تُطلب</summary>
-        <div class="det-body">
-          <div class="table-scroll"><table>
-            <thead><tr><th>الصلاحية</th><th>الغرض</th></tr></thead>
-            <tbody>
-              <tr><td><code>RECORD_AUDIO</code></td><td>المساعد الصوتي وكلمة التنبيه، ومؤثّرات الإضاءة المتفاعلة مع الصوت. لا يعمل الميكروفون خارج هذه الميزات.</td></tr>
-              <tr><td><code>ACCESS_FINE / COARSE_LOCATION</code></td><td>عدّاد سرعة GPS، مواقيت الصلاة، الطقس، واكتشاف شبكات Wi-Fi Direct.</td></tr>
-              <tr><td><code>NEARBY_WIFI_DEVICES</code>، <code>ACCESS/CHANGE_WIFI_STATE</code>، <code>CHANGE_NETWORK_STATE</code></td><td>الاتصال اللاسلكي المباشر بوحدة السيارة.</td></tr>
-              <tr><td><code>BLUETOOTH_CONNECT</code>، <code>MODIFY_AUDIO_SETTINGS</code></td><td>توجيه الصوت إلى بلوتوث السيارة.</td></tr>
-              <tr><td><code>FOREGROUND_SERVICE</code> (اتصال جهاز، ميكروفون، موقع، إسقاط الشاشة)</td><td>إبقاء الجلسة والتشغيل الصوتي في الخلفية، مع إشعار ظاهر.</td></tr>
-              <tr><td><code>WAKE_LOCK</code>، <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>منع النظام من قتل الجلسة أثناء القيادة.</td></tr>
-              <tr><td><code>INTERNET</code>، <code>ACCESS_NETWORK_STATE</code></td><td>الطقس، الراديو، القرآن، YouTube، التحديثات، والمساعد عبر Gemini (اختياري).</td></tr>
-              <tr><td><code>POST_NOTIFICATIONS</code></td><td>إشعار الخدمة الأمامية وحالة الاتصال.</td></tr>
-              <tr><td><code>REQUEST_INSTALL_PACKAGES</code></td><td>تثبيت التحديث الذي تنزّله من داخل التطبيق، بموافقتك.</td></tr>
-            </tbody>
-          </table></div>
-          <p style="margin-top:12px">مرآة الشاشة تعتمد إسقاط الشاشة (MediaProjection) ويطلب الأندرويد موافقتك الصريحة عليها.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>الجهات التي يتصل بها التطبيق</summary>
-        <div class="det-body">
-          <div class="table-scroll"><table>
-            <thead><tr><th>الجهة</th><th>الغرض</th></tr></thead>
-            <tbody>
-              <tr><td><code>api.github.com</code></td><td>التحقق من آخر إصدار في مستودع الإصدارات.</td></tr>
-              <tr><td><code>api.open-meteo.com</code>، <code>geocoding-api.open-meteo.com</code></td><td>الطقس وتحويل اسم المدينة إلى إحداثيات.</td></tr>
-              <tr><td><code>generativelanguage.googleapis.com</code></td><td>المساعد الصوتي عبر Gemini، فقط عند استخدام وضع API ووجود مفتاحك.</td></tr>
-              <tr><td><code>mp3quran.net</code></td><td>كتالوج القرّاء وملفات التلاوة.</td></tr>
-              <tr><td><code>*.api.radio-browser.info</code>، <code>flagcdn.com</code></td><td>دليل محطات الراديو وأعلام الدول، ثم بثّ المحطة نفسها.</td></tr>
-              <tr><td><code>m.youtube.com</code>، <code>accounts.google.com</code></td><td>شاشة YouTube وتسجيل الدخول إليها داخل عارض ويب.</td></tr>
-              <tr><td><code>maps.google.com</code>، <code>web.dramalive.app</code></td><td>صفحات الخرائط والدراما التي تفتحها بنفسك.</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-      </details>
-
-      <details>
-        <summary>كيف تُعامَل بياناتك</summary>
-        <div class="det-body">
-          <ul style="margin:0;padding-inline-start:20px">
-            <li>الإعدادات (الثيم، المفضلة، موضع التلاوة…) تُحفظ على هاتفك فقط، والنسخ الاحتياطي السحابي للتطبيق معطّل.</li>
-            <li>مفتاح Gemini يُحفظ في إعدادات التطبيق على الجهاز، ويُرسل إلى خوادم Google فقط عند استخدام المساعد في وضع API.</li>
-            <li>سجل التشخيص لا يغادر الجهاز إلا إذا ضغطت «مشاركة»، وقبل ذلك تُحجب مفاتيح API وعناوين MAC والبريد الإلكتروني.</li>
-            <li>لا حساب ولا تسجيل ولا إعلانات في التطبيق نفسه. صفحات YouTube والخرائط تخضع لسياسات مزوّديها.</li>
-          </ul>
-          <div class="callout"><b>للشفافية:</b> يسمح التطبيق بحركة HTTP غير المشفّرة لأن كثيراً من محطات الراديو تبثّ عبر HTTP وروابطها تأتي من الدليل وقت التشغيل. باقي الخدمات (الطقس، التحديث، YouTube…) تعمل عبر HTTPS.</div>
-        </div>
-      </details>
-
-      <details>
-        <summary>كيف تتأكد من الملف الذي نزّلته</summary>
-        <div class="det-body">
-          <ul style="margin:0;padding-inline-start:20px">
-            <li>نزّل APK من هذه الصفحة أو من <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" rel="noopener">صفحة الإصدارات</a> فقط، ولا تثق بنسخ منقولة عبر قنوات أخرى.</li>
-            <li>إن ظهرت بصمة SHA-256 في بطاقة التحميل أعلاه فقارنها بما يحسبه جهازك للملف المنزَّل.</li>
-            <li>الكود المصدري متاح للمراجعة والبناء بنفسك، وفق GPL-3.0.</li>
-          </ul>
-        </div>
-      </details>
+    <div class="gpl-box reveal">
+      <p>تطبيق <strong>LUN-Gx3pro</strong> مفتوح المصدر ومجاني بالكامل تحت رخصة <strong>GNU GPL-3.0</strong> (مشروع مستقل من طرف ثالث ولا يتبع لشركات السيارات).</p>
+      <a class="btn ghost" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases" target="_blank" rel="noopener">💻 الكود المصدري العام على GitHub</a>
     </div>
   </div>
 </section>
@@ -468,15 +519,19 @@ footer a{color:var(--muted)}
 <!-- ================= THEMES ================= -->
 <section id="themes" style="background:linear-gradient(180deg,transparent,rgba(15,19,21,.7),transparent)">
   <div class="wrap">
-    <span class="kicker">المظهر</span>
-    <h2>معرض الثيمات والسكينز</h2>
-    <p class="lead">جرّب مظهر شاشة السيارة مباشرة: اختر الثيم، لوناً مخصصاً، نمط الساعة، وأضواء الأومبيانس.</p>
+    <span class="kicker">المظهر التفاعلي</span>
+    <h2>معرض الثيمات وهوية شاشة السيارة</h2>
+    <p class="lead">جرّب مظهر شاشة السيارة كما يظهر في v1.7.13: اكتب اسم سيارتك أعلى المنتصف، واختر الثيم واللون ونمط الساعة والأومبيانس.</p>
 
     <div class="studio">
       <div>
         <div class="screen-wrap" id="screen-wrap">
           <div class="screen" id="screen" aria-label="معاينة الشاشة الرئيسية للسيارة">
-            <div class="s-top"><b>LUN-Gx3pro</b><span id="s-weekday"></span><span class="s-dot" title="خادم وحدة الرأس يعمل"></span></div>
+            <div class="s-top">
+              <span class="s-brand">LUN-Gx3pro</span>
+              <span class="s-car-id" id="s-car-id">GEELY GX3 PRO</span>
+              <div class="s-right"><span id="s-weekday"></span><span class="s-dot" title="خادم وحدة الرأس يعمل"></span></div>
+            </div>
             <div class="s-mid">
               <div class="s-clock" id="s-clock">
                 <div class="s-time" id="s-time">12:00</div>
@@ -492,85 +547,216 @@ footer a{color:var(--muted)}
               </div>
               <div class="s-cards">
                 <div class="s-card"><span>الطقس · مشمس</span><b>24°</b></div>
-                <div class="s-card"><span>الصلاة القادمة · العصر</span><b>15:12</b></div>
+                <div class="s-card"><span>ناقل الحركة · CVT</span><b>D · 68 km/h</b></div>
               </div>
             </div>
-            <div class="s-tiles"><div class="s-tile">🚗 أندرويد أوتو</div><div class="s-tile">🗺️ الخرائط</div><div class="s-tile">📖 القرآن</div><div class="s-tile">📻 الراديو</div><div class="s-tile">⏱️ القراءات</div></div>
+            <div class="s-tiles"><div class="s-tile">🎙️ المساعد</div><div class="s-tile">📖 القرآن</div><div class="s-tile">📻 الراديو</div><div class="s-tile">📺 دراما</div><div class="s-tile">⚙️ الإعدادات</div></div>
           </div>
         </div>
-        <p class="hint">المعاينة تقريبية لتوضيح الألوان وأنماط الساعة، وليست لقطة شاشة فعلية.</p>
+        <p class="hint">المعاينة تقريبية لتوضيح الألوان وهوية الشاشة ونمط الساعة؛ ويمكنك تعديلها من الإعدادات داخل التطبيق.</p>
       </div>
 
       <div class="tools card">
         <div class="tool">
+          <h3>اسم هوية شاشة السيارة (أعلى المنتصف)</h3>
+          <input class="car-input" id="car-id-input" type="text" maxlength="24" value="GEELY GX3 PRO" placeholder="مثال: LIVAN X3 PRO" aria-label="اسم هوية شاشة السيارة">
+        </div>
+        <div class="tool">
           <h3>الثيم</h3>
           <div class="chips" id="theme-chips" role="group" aria-label="اختيار الثيم">
-            <button class="chip" data-theme="amoled" aria-pressed="true"><span class="sw" style="background:#5ED3A8"></span>أموليد</button>
-            <button class="chip" data-theme="midnight" aria-pressed="false"><span class="sw" style="background:#4FC3F7"></span>منتصف الليل</button>
-            <button class="chip" data-theme="crimson" aria-pressed="false"><span class="sw" style="background:#FF5252"></span>قرمزي</button>
-            <button class="chip" data-theme="gold" aria-pressed="false"><span class="sw" style="background:#FFD54F"></span>ذهبي</button>
+            <button type="button" class="chip" data-theme="amoled" aria-pressed="true"><span class="sw" style="background:#5ED3A8"></span>أموليد</button>
+            <button type="button" class="chip" data-theme="midnight" aria-pressed="false"><span class="sw" style="background:#4FC3F7"></span>منتصف الليل</button>
+            <button type="button" class="chip" data-theme="crimson" aria-pressed="false"><span class="sw" style="background:#FF5252"></span>قرمزي</button>
+            <button type="button" class="chip" data-theme="gold" aria-pressed="false"><span class="sw" style="background:#FFD54F"></span>ذهبي</button>
           </div>
         </div>
         <div class="tool">
           <h3>لون التمييز المخصص</h3>
           <div class="hue-bar" aria-hidden="true"></div>
           <input class="hue" id="hue" type="range" min="0" max="360" value="160" aria-label="درجة اللون المخصص">
-          <div class="chips"><button class="chip" id="hue-reset" aria-pressed="true">لون الثيم الافتراضي</button></div>
-          <p class="hint">يتغيّر لون التمييز فقط، وتبقى خلفية الثيم كما هي.</p>
+          <div class="chips"><button type="button" class="chip" id="hue-reset" aria-pressed="true">لون الثيم الافتراضي</button></div>
         </div>
         <div class="tool">
           <h3>نمط الساعة</h3>
           <div class="chips" id="clock-chips" role="group" aria-label="نمط الساعة">
-            <button class="chip" data-clock="digital" aria-pressed="true">رقمية كبيرة</button>
-            <button class="chip" data-clock="analog" aria-pressed="false">عقارب</button>
-            <button class="chip" data-clock="compact" aria-pressed="false">مدمجة</button>
+            <button type="button" class="chip" data-clock="digital" aria-pressed="true">رقمية كبيرة</button>
+            <button type="button" class="chip" data-clock="analog" aria-pressed="false">عقارب</button>
+            <button type="button" class="chip" data-clock="compact" aria-pressed="false">مدمجة</button>
           </div>
         </div>
         <div class="tool">
           <h3>أضواء الأومبيانس على حواف الشاشة</h3>
           <div class="chips" id="amb-chips" role="group" aria-label="أضواء الأومبيانس">
-            <button class="chip" data-amb="off" aria-pressed="true">متوقفة</button>
-            <button class="chip" data-amb="rgb" aria-pressed="false">RGB متحرك</button>
-            <button class="chip" data-amb="theme" aria-pressed="false">لون الثيم</button>
+            <button type="button" class="chip" data-amb="off" aria-pressed="true">متوقفة</button>
+            <button type="button" class="chip" data-amb="rgb" aria-pressed="false">RGB متحرك</button>
+            <button type="button" class="chip" data-amb="theme" aria-pressed="false">لون الثيم</button>
           </div>
         </div>
       </div>
     </div>
 
     <div class="thumbs" id="thumbs" role="group" aria-label="معرض الثيمات">
-      <button class="thumb" data-theme="amoled" aria-pressed="true"><i style="background:#0B0D0E;color:#5ED3A8"></i><span>أموليد</span><small>أسود نقي · نعناعي</small></button>
-      <button class="thumb" data-theme="midnight" aria-pressed="false"><i style="background:#0A101D;color:#4FC3F7"></i><span>منتصف الليل</span><small>أزرق ليلي · سماوي</small></button>
-      <button class="thumb" data-theme="crimson" aria-pressed="false"><i style="background:#120A0D;color:#FF5252"></i><span>قرمزي</span><small>أحمر داكن · قرمزي</small></button>
-      <button class="thumb" data-theme="gold" aria-pressed="false"><i style="background:#12100A;color:#FFD54F"></i><span>ذهبي</span><small>بني داكن · ذهبي</small></button>
+      <button type="button" class="thumb" data-theme="amoled" aria-pressed="true"><i style="background:#0B0D0E;color:#5ED3A8"></i><span>أموليد</span><small>أسود نقي · نعناعي</small></button>
+      <button type="button" class="thumb" data-theme="midnight" aria-pressed="false"><i style="background:#0A101D;color:#4FC3F7"></i><span>منتصف الليل</span><small>أزرق ليلي · سماوي</small></button>
+      <button type="button" class="thumb" data-theme="crimson" aria-pressed="false"><i style="background:#120A0D;color:#FF5252"></i><span>قرمزي</span><small>أحمر داكن · قرمزي</small></button>
+      <button type="button" class="thumb" data-theme="gold" aria-pressed="false"><i style="background:#12100A;color:#FFD54F"></i><span>ذهبي</span><small>بني داكن · ذهبي</small></button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= PACKS HUB ================= -->
+<section id="packs">
+  <div class="wrap">
+    <span class="kicker">توسعة المظهر</span>
+    <h2>حزم الثيمات والأيقونات والخلفيات</h2>
+    <p class="lead">حمّل حزم أيقونات إضافية شفافة بدون إطار، أو خلفيات عريضة لشاشة السيارة، أو ألبومات متكاملة جاهزة للاستيراد في التحديث القادم من التطبيق.</p>
+
+    <div class="pack-filters" id="pack-filters" role="group" aria-label="تصفية الحزم">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">الكل</button>
+      <button type="button" class="chip" data-filter="bundle" aria-pressed="false">ألبومات متكاملة</button>
+      <button type="button" class="chip" data-filter="icons" aria-pressed="false">ثيمات أيقونات</button>
+      <button type="button" class="chip" data-filter="wallpaper" aria-pressed="false">خلفيات</button>
     </div>
 
-    <div class="card skin skin-row reveal">
-      <svg viewBox="-24 -24 448 408" aria-hidden="true">
-        <path d="M170.6 37Q200 20 229.4 37L309.1 83Q338.6 100 338.6 134L338.6 226Q338.6 260 309.1 277L229.4 323Q200 340 170.6 323L90.9 277Q61.4 260 61.4 226L61.4 134Q61.4 100 90.9 83Z" fill="none" stroke="url(#gShell)" stroke-width="16" stroke-opacity=".5" filter="url(#glow)"/>
-        <path d="M170.6 37Q200 20 229.4 37L309.1 83Q338.6 100 338.6 134L338.6 226Q338.6 260 309.1 277L229.4 323Q200 340 170.6 323L90.9 277Q61.4 260 61.4 226L61.4 134Q61.4 100 90.9 83Z" fill="none" stroke="url(#gShell)" stroke-width="7" stroke-linejoin="round"/>
-        <path d="M125 112H275Q295 112 295 132V228Q295 248 275 248H125Q105 248 105 228V132Q105 112 125 112Z" fill="url(#gGlass)" stroke="#3C9BFF" stroke-width="3"/>
-        <path d="M158 140V206H216" fill="none" stroke="url(#gShell)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M236 146A20 20 0 0 1 256 166M236 130A36 36 0 0 1 272 166" fill="none" stroke="url(#gShell)" stroke-width="7" stroke-linecap="round"/><circle cx="236" cy="166" r="6" fill="#3C9BFF"/>
-      </svg>
-      <div>
-        <h3>سكن المساعد الصوتي: شعار النيون</h3>
-        <p style="margin:0;color:var(--muted)">أثناء عمل المساعد يظهر الشعار وحده بلا إطار حوله، ساكناً في الخمول، وتسري عليه شرارات كهربائية وأقواس ساطعة عند الاستماع والتفكير والكلام بحسب مستوى الصوت. يمكن إخفاء نص الكلام من الإعدادات.</p>
+    <div class="packs-grid" id="packs-grid"></div>
+
+    <div class="pack-guide">
+      <strong>بنية الحزمة القياسية (.zip):</strong> تحتوي كل حزمة على ملف تعريف <code>manifest.json</code>، ومجلد <code>icons/</code> لأيقونات PNG الشفافة، وملف <code>wallpaper.jpg</code> أو مجلد <code>wallpapers/</code> — مما يسمح بإضافة عشرات التصاميم الجديدة على الموقع وقراءتها في التطبيق دون الحاجة لإعادة برمجته.
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECURITY ================= -->
+<section id="security">
+  <div class="wrap">
+    <span class="kicker">الشفافية والأمان</span>
+    <h2>البطاقة التقنية للأمان</h2>
+    <p class="lead">ملخّص لما يفعله التطبيق على هاتفك وما يتصل به، مأخوذ من <code>AndroidManifest.xml</code> والكود المصدري المفتوح.</p>
+
+    <div class="card sec-card reveal" style="margin-top:26px">
+      <div class="sec-head">
+        <div class="shield" aria-hidden="true">🛡️</div>
+        <div><h3>LUN-Gx3pro — ملف الأمان</h3><p>تحقّق بنفسك: الكود كاملاً متاح للمراجعة تحت GPL-3.0.</p></div>
       </div>
+
+      <dl class="spec" style="margin:0">
+        <div><dt>اسم الحزمة</dt><dd><code>app.x3pro</code></dd></div>
+        <div><dt>الترخيص</dt><dd class="ok">GPL-3.0 — مفتوح المصدر</dd></div>
+        <div><dt>أدنى نسخة أندرويد</dt><dd>10 (API 29)</dd></div>
+        <div><dt>النسخة المستهدفة</dt><dd>أندرويد 14 (API 34)</dd></div>
+        <div><dt>النسخ الاحتياطي (allowBackup)</dt><dd class="ok">معطّل</dd></div>
+        <div><dt>مكتبات التحليلات / الإعلانات</dt><dd class="ok">لا يوجد</dd></div>
+        <div><dt>قراءات OBD-II</dt><dd class="ok">قراءة فقط (Read-Only)</dd></div>
+        <div><dt>حماية التوقيع</dt><dd class="ok">SignatureVerifier (SHA-256)</dd></div>
+      </dl>
+
+      <details>
+        <summary>الصلاحيات ولماذا تُطلب</summary>
+        <div class="det-body">
+          <div class="table-scroll"><table>
+            <thead><tr><th>الصلاحية</th><th>الغرض</th></tr></thead>
+            <tbody>
+              <tr><td><code>RECORD_AUDIO</code></td><td>المساعد الصوتي وكلمة التنبيه وتفاعل الإضاءة مع الصوت.</td></tr>
+              <tr><td><code>ACCESS_FINE / COARSE_LOCATION</code></td><td>عدّاد سرعة GPS، مواقيت الصلاة، الطقس، واكتشاف Wi-Fi Direct.</td></tr>
+              <tr><td><code>NEARBY_WIFI_DEVICES</code> و <code>CHANGE_WIFI_STATE</code></td><td>الاتصال اللاسلكي المباشر بوحدة السيارة.</td></tr>
+              <tr><td><code>BLUETOOTH_CONNECT</code> و <code>MODIFY_AUDIO_SETTINGS</code></td><td>توجيه الصوت إلى بلوتوث السيارة وقراءة OBD-II.</td></tr>
+              <tr><td><code>FOREGROUND_SERVICE</code> و <code>WAKE_LOCK</code></td><td>إبقاء جلسة الاتصال والصوت نشطة أثناء القيادة.</td></tr>
+              <tr><td><code>INTERNET</code> و <code>REQUEST_INSTALL_PACKAGES</code></td><td>الطقس، الراديو، القرآن، YouTube Kids، والتحديثات الرسمية.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>الجهات التي يتصل بها التطبيق</summary>
+        <div class="det-body">
+          <div class="table-scroll"><table>
+            <thead><tr><th>الجهة</th><th>الغرض</th></tr></thead>
+            <tbody>
+              <tr><td><code>api.github.com</code></td><td>التحقق من آخر إصدار في <code>LUN-Gx3pro-Releases</code>.</td></tr>
+              <tr><td><code>api.open-meteo.com</code></td><td>حالة الطقس وتحويل اسم المدينة إلى إحداثيات.</td></tr>
+              <tr><td><code>generativelanguage.googleapis.com</code></td><td>المساعد الصوتي عبر Gemini، فقط عند إدخال مفتاحك الخاص.</td></tr>
+              <tr><td><code>mp3quran.net</code></td><td>فهرس القرّاء وملفات التلاوة الصوتية.</td></tr>
+              <tr><td><code>*.api.radio-browser.info</code></td><td>دليل محطات الراديو العالمية.</td></tr>
+              <tr><td><code>m.youtube.com</code> و <code>youtubekids.com</code></td><td>شاشة YouTube و YouTube Kids داخل عارض الويب.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>كيف تتأكد من أمان الملف المنزّل</summary>
+        <div class="det-body">
+          <ul style="margin:0;padding-inline-start:20px">
+            <li>نزّل APK من هذه الصفحة أو من <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener">صفحة الإصدارات الرسمية</a> فقط.</li>
+            <li>قارن بصمة <code>SHA-256</code> الظاهرة في بطاقة التحميل ببصمة الملف على جهازك.</li>
+            <li>المشروع مبني ومُراجع مفتوحاً وفق ترخيص GNU GPL-3.0.</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </div>
 </section>
 
 <!-- ================= FAQ ================= -->
-<section id="faq">
+<section id="faq" style="background:linear-gradient(180deg,transparent,rgba(15,19,21,.6),transparent)">
   <div class="wrap">
     <span class="kicker">أسئلة شائعة</span>
     <h2>قبل أن تبدأ</h2>
     <div class="faq" style="margin-top:22px">
-      <details><summary>هل هو تطبيق رسمي من Geely أو من شركة سيارات؟</summary><div class="det-body">لا. LUN-Gx3pro تطبيق مستقل ومفتوح المصدر يعمل على هاتفك كلانشر لشاشة السيارة، ولا يُثبَّت على وحدة السيارة. المشروع غير تابع ولا معتمد من أي شركة سيارات أو من Google، والشعار المعروض هنا تصميم خاص بالمشروع.</div></details>
-      <details><summary>هل يعمل مع سيارتي؟</summary><div class="det-body">التطبيق يستهدف وحدات الرأس التي تستخدم <b>CarbitLink</b> أو <b>EasyConnection</b> أو <b>QDLink</b> (تظهر غالباً باسم «ربط الهاتف»)، وهي شائعة في سيارات من علامات مثل Geely و Chery و Jetour و BAIC و JAC و GAC و Proton وغيرها (ذُكرت الأسماء للإشارة إلى التوافق فقط). لا يمكن ضمان سيارة بعينها دون تجربة. إن جرّبته فأخبرنا بالطراز والسنة واسم تطبيق الربط وطريقة الاتصال والنتيجة.</div></details>
-      <details><summary>ماذا أحتاج؟</summary><div class="det-body">هاتف أندرويد 10 أو أحدث عليه أندرويد أوتو، ووحدة رأس متوافقة، وإما كابل USB للبيانات أو Wi-Fi مفعّلاً.</div></details>
-      <details><summary>هل الصوت يصل عبر السيارة؟</summary><div class="det-body">نعم، يصل الصوت عبر بلوتوث السيارة، وهو المسار نفسه الذي يستخدمه أندرويد أوتو.</div></details>
-      <details><summary>هل هو مجاني؟</summary><div class="det-body">نعم، مفتوح المصدر بترخيص GPL-3.0. المشروع مشتق من X3Pro و CarAALink ويبني على عملهما في مستقبِل أندرويد أوتو و CarbitLink.</div></details>
+      <details><summary>هل هو تطبيق رسمي من Geely أو Livan أو شركة سيارات؟</summary><div class="det-body">لا. LUN-Gx3pro تطبيق مستقل ومفتوح المصدر يعمل على هاتفك كلانشر لشاشة السيارة، ولا يُثبَّت على وحدة السيارة ولا يتبع لأي شركة سيارات أو لـ Google.</div></details>
+      <details><summary>هل يعمل مع سيارتي؟</summary><div class="det-body">التطبيق يستهدف وحدات الرأس التي تدعم <b>CarbitLink</b> أو <b>EasyConnection</b> أو <b>QDLink</b> (تظهر باسم «ربط الهاتف»)، وهي شائعة في Geely و Livan و Chery و Jetour و BAIC و JAC و GAC وغيرها.</div></details>
+      <details><summary>لماذا ظهرت رسالة «التطبيق غير مثبت» عند التحديث؟</summary><div class="det-body">إذا كنت تثبّت نسخة رسمية جديدة فوق نسخة قديمة بتوقيع مختلف، احذف النسخة القديمة مرة واحدة ثم ثبّت الجديدة؛ بعدها ستتلقى التحديثات مباشرة دون حذف.</div></details>
+      <details><summary>هل هو مجاني؟</summary><div class="det-body">نعم، مجاني بالكامل ومفتوح المصدر بترخيص GNU GPL-3.0، ومشتق من X3Pro و CarAALink مع احترام كامل لحقوق المطورين الأصليين.</div></details>
     </div>
+  </div>
+</section>
+
+<!-- ================= SUGGEST ================= -->
+<section id="suggest">
+  <div class="wrap">
+    <span class="kicker">تواصل وتطوير</span>
+    <h2>أرسل اقتراحك أو تجربتك</h2>
+    <p class="lead">املأ البيانات التالية لفتح تذكرة مباشرة على GitHub Issues أو لنسخ التقرير وإرساله عبر رسائل صفحة فيسبوك.</p>
+    <form class="card dl-main sform reveal" id="suggest-form">
+      <div class="sform-grid">
+        <div class="field">
+          <label for="sg-cat">نوع المشاركة</label>
+          <select id="sg-cat" name="category">
+            <option value="اقتراح ميزة جديدة">اقتراح ميزة جديدة</option>
+            <option value="مشكلة في الاتصال">مشكلة في الاتصال</option>
+            <option value="ملاحظة على الواجهة">ملاحظة على الواجهة</option>
+            <option value="تجربة نجاح على سيارة">تجربة نجاح على سيارة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sg-car">نوع السيارة وسنة الصنع</label>
+          <input id="sg-car" name="car" type="text" placeholder="مثال: Geely GX3 Pro 2024" required>
+        </div>
+        <div class="field">
+          <label for="sg-phone">نوع الهاتف وإصدار أندرويد</label>
+          <input id="sg-phone" name="phone" type="text" placeholder="مثال: Xiaomi / Android 15">
+        </div>
+        <div class="field">
+          <label for="sg-conn">طريقة الاتصال</label>
+          <select id="sg-conn" name="conn">
+            <option value="لاسلكي Wi-Fi Direct">لاسلكي Wi-Fi Direct</option>
+            <option value="كابل USB">كابل USB</option>
+            <option value="تجربة داخلية / معاينة">تجربة داخلية / معاينة</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="sg-msg">الاقتراح أو التفاصيل</label>
+        <textarea id="sg-msg" name="message" placeholder="اكتب اقتراحك أو تفاصيل المشكلة بوضوح..." required></textarea>
+      </div>
+      <div class="sform-foot">
+        <button class="btn" id="sg-btn" type="submit">فتح على GitHub Issues</button>
+        <button class="btn ghost" id="sg-copy" type="button">نسخ التقرير للفيسبوك</button>
+        <span class="sform-status" id="sg-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -579,15 +765,16 @@ footer a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <div class="row">
-      <div><b style="color:var(--text)">LUN-Gx3pro</b> · مفتوح المصدر بترخيص <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL-3.0</a></div>
+      <div><b style="color:var(--text)">LUN-Gx3pro</b> · مفتوح المصدر بترخيص <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a></div>
       <div style="display:flex;gap:18px;flex-wrap:wrap">
-        <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" rel="noopener">الإصدارات</a>
-        <a href="https://github.com/LUN-Gx3pro" rel="noopener">GitHub</a>
+        <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener">الإصدارات</a>
+        <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases" target="_blank" rel="noopener">الكود المصدري</a>
         <a href="#security">الأمان</a>
+        <a href="#suggest">الاقتراحات</a>
         <a href="#top">للأعلى ↑</a>
       </div>
     </div>
-    <p style="margin:14px 0 0">LUN-Gx3pro تطبيق (لانشر) مستقل يعمل على الهاتف، وليس منتجاً رسمياً ولا تابعاً لأي شركة سيارات (بما فيها Geely) أو لـ Google. الشعار تصميم خاص بالمشروع. «Android Auto» و«Geely» وسائر الأسماء والشعارات علامات تجارية لأصحابها وتُذكر للإشارة إلى التوافق فقط.</p>
+    <p style="margin:14px 0 0">LUN-Gx3pro تطبيق (لانشر) مستقل يعمل على الهاتف، وليس منتجاً رسمياً ولا تابعاً لأي شركة سيارات (بما فيها Geely أو Livan) أو لـ Google. الشعار تصميم خاص بالمشروع. «Android Auto» و«Geely» وسائر الأسماء علامات تجارية لأصحابها وتُذكر للإشارة إلى التوافق فقط.</p>
   </div>
 </footer>
 
@@ -611,7 +798,7 @@ footer a{color:var(--muted)}
   }
   function applyRelease(rel){
     var apk = (rel.assets || []).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
-    var ver = rel.name || rel.tag_name || "";
+    var ver = rel.name || rel.tag_name || "LUN-Gx3pro";
     var size = apk ? fmtSize(apk.size) : "";
     var url = apk ? apk.browser_download_url : (rel.html_url || RELEASES_URL);
 
@@ -619,7 +806,7 @@ footer a{color:var(--muted)}
     $("rel-title").textContent = ver;
 
     var meta = $("rel-meta"); meta.textContent = "";
-    var LRI = "\u2066", PDI = "\u2069";   // keep Latin values (sizes, file names) in reading order inside Arabic text
+    var LRI = "\u2066", PDI = "\u2069";
     function addMeta(label, value, ltr){
       if (!value) return;
       var s = document.createElement("span");
@@ -637,7 +824,7 @@ footer a{color:var(--muted)}
     ["dl-btn","dl-btn-2"].forEach(function(id){ $(id).href = url; });
     $("dl-label").textContent = label;
     $("dl-label-2").textContent = apk ? "تحميل APK" : "صفحة الإصدار";
-    $("hero-note").textContent = "آخر إصدار: " + LRI + tag + PDI + (rel.published_at ? " — " + fmtDate(rel.published_at) : "");
+    $("hero-note").textContent = "آخر إصدار رسمي: " + LRI + tag + PDI + (rel.published_at ? " — " + fmtDate(rel.published_at) : "");
 
     if (apk && apk.digest) {
       var h = $("rel-hash"); h.hidden = false;
@@ -650,8 +837,8 @@ footer a{color:var(--muted)}
   }
   function releaseFailed(){
     $("rel-title").classList.remove("skeleton");
-    $("rel-title").textContent = "تعذّر جلب تفاصيل الإصدار";
-    var meta = $("rel-meta"); meta.textContent = "اضغط الزر لفتح صفحة آخر إصدار على GitHub وتحميل الملف منها.";
+    $("rel-title").textContent = "LUN-Gx3pro — أحدث إصدار رسمي";
+    $("rel-meta").textContent = "اضغط زر التحميل أعلاه لفتح صفحة آخر إصدار على GitHub وتنزيل ملف APK.";
   }
   (function loadRelease(){
     var KEY = "lun-latest-release", now = Date.now();
@@ -728,8 +915,11 @@ footer a{color:var(--muted)}
   });
   $("hue").addEventListener("input", function(e){ state.hue = +e.target.value; render(); });
   $("hue-reset").addEventListener("click", function(){ state.hue = null; render(); });
+  $("car-id-input").addEventListener("input", function(e){
+    $("s-car-id").textContent = (e.target.value || "LUN-Gx3pro").trim();
+  });
 
-  /* ---------- live clock in the preview ---------- */
+  /* ---------- live clock in preview ---------- */
   var ticks = $("s-ticks");
   for (var i = 0; i < 12; i++) {
     var a = i * 30 * Math.PI / 180, r1 = i % 3 === 0 ? 36 : 40, r2 = 44;
@@ -749,6 +939,112 @@ footer a{color:var(--muted)}
   }
   tick(); setInterval(tick, 1000);
   render();
+
+  /* ---------- suggestion report builder ---------- */
+  var sgForm = $("suggest-form"), sgStatus = $("sg-status");
+  function buildReport(){
+    var cat = $("sg-cat").value;
+    var car = $("sg-car").value.trim() || "غير محدد";
+    var phone = $("sg-phone").value.trim() || "غير محدد";
+    var conn = $("sg-conn").value;
+    var msg = $("sg-msg").value.trim();
+    return {
+      title: "[" + cat + "] " + car,
+      body: "النوع: " + cat + "\nالسيارة: " + car + "\nالهاتف: " + phone + "\nالاتصال: " + conn + "\n\nالتفاصيل:\n" + msg
+    };
+  }
+  if (sgForm) {
+    sgForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var rep = buildReport();
+      var url = "https://github.com/" + REPO + "/issues/new?title=" + encodeURIComponent(rep.title) + "&body=" + encodeURIComponent(rep.body);
+      window.open(url, "_blank", "noopener");
+      sgStatus.className = "sform-status ok";
+      sgStatus.textContent = "تم تجهيز التذكرة وفتح صفحة GitHub Issues.";
+    });
+    $("sg-copy").addEventListener("click", function(){
+      if (!$("sg-car").value.trim() || !$("sg-msg").value.trim()) {
+        sgStatus.className = "sform-status err";
+        sgStatus.textContent = "يرجى كتابة نوع السيارة والتفاصيل أولاً.";
+        return;
+      }
+      var rep = buildReport().body;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rep).then(function(){
+          sgStatus.className = "sform-status ok";
+          sgStatus.textContent = "تم نسخ التقرير! يمكنك لصقه في رسالة الصفحة.";
+        }).catch(fallbackCopy);
+      } else { fallbackCopy(); }
+      function fallbackCopy(){
+        var ta = document.createElement("textarea");
+        ta.value = rep; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); sgStatus.className = "sform-status ok"; sgStatus.textContent = "تم نسخ التقرير!"; }
+        catch(err){ sgStatus.className = "sform-status err"; sgStatus.textContent = "تعذّر النسخ التلقائي."; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+
+  /* ---------- themes & wallpapers catalog ---------- */
+  var FALLBACK_CATALOG = [{"id": "sakura-glow", "type": "bundle", "name": "ساكورا المضيء", "subtitle": "ألبوم متكامل · طابع نسائي ناعم", "description": "8 أيقونات PNG شفافة بدون إطار بتدرج وردي وبنفسجي مع خلفية أستوديو ناعمة ولون تمييز متناسق.", "accentColor": "#F472B6", "previewColors": ["#180C1A", "#F472B6", "#C084FC", "#FDE68A"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 23, "version": "1.0", "downloadUrl": "themes/packs/sakura-glow.zip"}, {"id": "turbo-neon", "type": "bundle", "name": "توربو نيون", "subtitle": "ألبوم متكامل · رياضي شبابي", "description": "8 أيقونات PNG شفافة بخطوط سماوية وبرتقالية حادة مع خلفية كربونية مضيئة لشاشة السيارة.", "accentColor": "#00E5FF", "previewColors": ["#08101C", "#00E5FF", "#FF3D00", "#76FF03"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 24, "version": "1.0", "downloadUrl": "themes/packs/turbo-neon.zip"}, {"id": "royal-gold-icons", "type": "icons", "name": "الذهبي الملكي", "subtitle": "ثيم أيقونات فقط · بدون خلفية", "description": "مجموعة 8 أيقونات ذهبية شفافة بدون إطار تعمل فوق أي خلفية تختارها على شاشة السيارة.", "accentColor": "#FFD54F", "previewColors": ["#12100A", "#FFD54F", "#F59E0B", "#FFF8E1"], "iconCount": 8, "hasWallpaper": false, "wallpaperCount": 0, "sizeKb": 14, "version": "1.0", "downloadUrl": "themes/packs/royal-gold-icons.zip"}, {"id": "night-highway-wallpapers", "type": "wallpaper", "name": "خلفيات الطريق الليلي", "subtitle": "حزمة خلفيات إضافية · 1920×720", "description": "خلفيتان عريضتان بدقة شاشات السيارات (2.67:1) بألوان هادئة غير مشتتة للقيادة الليلية.", "accentColor": "#5ED3A8", "previewColors": ["#0A0E18", "#4FC3F7", "#091410", "#5ED3A8"], "iconCount": 0, "hasWallpaper": true, "wallpaperCount": 2, "sizeKb": 20, "version": "1.0", "downloadUrl": "themes/packs/night-highway-wallpapers.zip"}, {"id": "stealth-black", "type": "bundle", "name": "أيقونات بلاك", "subtitle": "ألبوم متكامل · داكن مطفي فخم", "description": "8 أيقونات سوداء مطفية بحواف فضية دقيقة مع خلفية أوبسيديان داكنة غير عاكسة للقيادة الليلية.", "accentColor": "#94A3B8", "previewColors": ["#040507", "#16191E", "#94A3B8", "#F8FAFC"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 23, "version": "1.0", "downloadUrl": "themes/packs/stealth-black.zip"}, {"id": "crystal-glass", "type": "bundle", "name": "تيم زجاجي", "subtitle": "ألبوم متكامل · شفافية زجاجية", "description": "8 أيقونات بتأثير الزجاج المصنفر واللمعان الجليدي مع خلفية زجاجية سماوية هادئة.", "accentColor": "#7DD3FC", "previewColors": ["#080F1A", "#0F2030", "#7DD3FC", "#FFFFFF"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 25, "version": "1.0", "downloadUrl": "themes/packs/crystal-glass.zip"}, {"id": "carbon-fiber", "type": "bundle", "name": "تيم كربون فايبر", "subtitle": "ألبوم متكامل · رياضي بنسيج الكربون", "description": "8 أيقونات فولاذية بلمسات حمراء رياضية مع خلفية كربون فايبر منسوجة لشاشة السيارة.", "accentColor": "#EF4444", "previewColors": ["#08090C", "#1E2228", "#EF4444", "#F59E0B"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 121, "version": "1.0", "downloadUrl": "themes/packs/carbon-fiber.zip"}, {"id": "silk-rose", "type": "bundle", "name": "وردي حريري ناعم", "subtitle": "ألبوم متكامل · طابع ناعم وأنيق", "description": "8 أيقونات وردية حريرية ناعمة بلمعة لؤلؤية مع خلفية متدرجة دافئة.", "accentColor": "#F9A8D4", "previewColors": ["#0E0810", "#24101E", "#F9A8D4", "#FEF3C7"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 24, "version": "1.0", "downloadUrl": "themes/packs/silk-rose.zip"}];
+  var TYPE_LABELS = { bundle: "ألبوم متكامل", icons: "ثيم أيقونات", wallpaper: "خلفيات" };
+  var packsGrid = $("packs-grid");
+  var packFilters = $("pack-filters");
+  var allPacks = FALLBACK_CATALOG;
+  var activeFilter = "all";
+
+  function renderPacks(){
+    if (!packsGrid) return;
+    var items = activeFilter === "all" ? allPacks : allPacks.filter(function(p){ return p.type === activeFilter; });
+    packsGrid.innerHTML = "";
+    items.forEach(function(p){
+      var card = document.createElement("article");
+      card.className = "pack-card";
+      var swatches = (p.previewColors || []).map(function(c){ return '<i style="background:' + c + '"></i>'; }).join("");
+      var meta = [];
+      if (p.iconCount > 0) meta.push("<span>" + p.iconCount + " أيقونات PNG</span>");
+      if (p.wallpaperCount > 0) meta.push("<span>" + p.wallpaperCount + " خلفية</span>");
+      meta.push("<span>" + (p.sizeKb || 1) + " KB</span>");
+      card.innerHTML =
+        '<div>' +
+          '<div class="pack-top">' +
+            '<span class="pack-badge">' + (TYPE_LABELS[p.type] || p.type) + '</span>' +
+            '<div class="pack-swatches" aria-hidden="true">' + swatches + '</div>' +
+          '</div>' +
+          '<h3>' + p.name + '</h3>' +
+          '<p class="pack-sub">' + (p.subtitle || "") + '</p>' +
+          '<p class="pack-desc">' + (p.description || "") + '</p>' +
+        '</div>' +
+        '<div>' +
+          '<div class="pack-meta">' + meta.join("") + '</div>' +
+          '<div style="margin-top:14px">' +
+            '<a class="btn" style="width:100%;justify-content:center" href="' + p.downloadUrl + '" download>⬇ تحميل الحزمة (.zip)</a>' +
+          '</div>' +
+        '</div>';
+      packsGrid.appendChild(card);
+    });
+  }
+
+  if (packFilters) {
+    packFilters.addEventListener("click", function(e){
+      var btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      packFilters.querySelectorAll("[data-filter]").forEach(function(b){
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderPacks();
+    });
+  }
+
+  fetch("themes/catalog.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(data){
+    if (data && Array.isArray(data.items) && data.items.length) {
+      allPacks = data.items;
+    }
+    renderPacks();
+  }).catch(function(){ renderPacks(); });
 
   /* ---------- reveal on scroll ---------- */
   var els = document.querySelectorAll(".reveal");
