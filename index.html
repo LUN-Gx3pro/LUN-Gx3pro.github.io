@@ -312,6 +312,21 @@ footer a{color:var(--muted)}
     .pack-guide{margin-top:20px;padding:16px 18px;border-radius:16px;background:rgba(15,19,21,.72);border:1px dashed var(--border);font-size:.9rem;color:var(--muted);line-height:1.7}
     .pack-guide strong{color:var(--ink)}
 
+
+    .pack-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:.2s}
+    .btn-ghost:hover{border-color:var(--mint);background:rgba(94,211,168,.1)}
+    .pack-modal{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,10,.82);backdrop-filter:blur(10px)}
+    .pack-modal.open{display:flex}
+    .pack-modal-box{width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:22px;background:#12171A;border:1px solid rgba(94,211,168,.3);padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+    .pack-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .pack-modal-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.2rem;cursor:pointer}
+    .pack-stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,#0d1216,#172026);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px}
+    .pack-stage img.stage-wp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+    .pack-stage img.stage-icons{position:relative;z-index:2;max-width:100%;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.65))}
+    .pack-wp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;width:100%;position:relative;z-index:2}
+    .pack-wp-grid img{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.15);display:block}
+
 </style>
 </head>
 <body>
@@ -620,6 +635,21 @@ footer a{color:var(--muted)}
     </div>
 
     <div class="packs-grid" id="packs-grid"></div>
+    <div class="pack-modal" id="pack-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+      <div class="pack-modal-box">
+        <div class="pack-modal-head">
+          <div>
+            <h3 id="pm-title" style="margin:0"></h3>
+            <p id="pm-sub" style="margin:4px 0 0;font-size:.86rem;color:var(--mint)"></p>
+          </div>
+          <button type="button" class="pack-modal-close" id="pm-close" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="pack-stage" id="pm-stage"></div>
+        <p id="pm-desc" style="margin:14px 0;font-size:.92rem;color:var(--muted);line-height:1.6"></p>
+        <a class="btn" id="pm-dl" style="width:100%;justify-content:center" href="#" download>⬇ تحميل الحزمة (.zip)</a>
+      </div>
+    </div>
+
 
     <div class="pack-guide">
       <strong>بنية الحزمة القياسية (.zip):</strong> تحتوي كل حزمة على ملف تعريف <code>manifest.json</code>، ومجلد <code>icons/</code> لأيقونات PNG الشفافة، وملف <code>wallpaper.jpg</code> أو مجلد <code>wallpapers/</code> — مما يسمح بإضافة عشرات التصاميم الجديدة على الموقع وقراءتها في التطبيق دون الحاجة لإعادة برمجته.
@@ -988,7 +1018,7 @@ footer a{color:var(--muted)}
 
 
   /* ---------- themes & wallpapers catalog ---------- */
-  var FALLBACK_CATALOG = [{"id": "sakura-glow", "type": "bundle", "name": "ساكورا المضيء", "subtitle": "ألبوم متكامل · طابع نسائي ناعم", "description": "8 أيقونات PNG شفافة بدون إطار بتدرج وردي وبنفسجي مع خلفية أستوديو ناعمة ولون تمييز متناسق.", "accentColor": "#F472B6", "previewColors": ["#180C1A", "#F472B6", "#C084FC", "#FDE68A"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 23, "version": "1.0", "downloadUrl": "themes/packs/sakura-glow.zip"}, {"id": "turbo-neon", "type": "bundle", "name": "توربو نيون", "subtitle": "ألبوم متكامل · رياضي شبابي", "description": "8 أيقونات PNG شفافة بخطوط سماوية وبرتقالية حادة مع خلفية كربونية مضيئة لشاشة السيارة.", "accentColor": "#00E5FF", "previewColors": ["#08101C", "#00E5FF", "#FF3D00", "#76FF03"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 24, "version": "1.0", "downloadUrl": "themes/packs/turbo-neon.zip"}, {"id": "royal-gold-icons", "type": "icons", "name": "الذهبي الملكي", "subtitle": "ثيم أيقونات فقط · بدون خلفية", "description": "مجموعة 8 أيقونات ذهبية شفافة بدون إطار تعمل فوق أي خلفية تختارها على شاشة السيارة.", "accentColor": "#FFD54F", "previewColors": ["#12100A", "#FFD54F", "#F59E0B", "#FFF8E1"], "iconCount": 8, "hasWallpaper": false, "wallpaperCount": 0, "sizeKb": 14, "version": "1.0", "downloadUrl": "themes/packs/royal-gold-icons.zip"}, {"id": "night-highway-wallpapers", "type": "wallpaper", "name": "خلفيات الطريق الليلي", "subtitle": "حزمة خلفيات إضافية · 1920×720", "description": "خلفيتان عريضتان بدقة شاشات السيارات (2.67:1) بألوان هادئة غير مشتتة للقيادة الليلية.", "accentColor": "#5ED3A8", "previewColors": ["#0A0E18", "#4FC3F7", "#091410", "#5ED3A8"], "iconCount": 0, "hasWallpaper": true, "wallpaperCount": 2, "sizeKb": 20, "version": "1.0", "downloadUrl": "themes/packs/night-highway-wallpapers.zip"}, {"id": "stealth-black", "type": "bundle", "name": "أيقونات بلاك", "subtitle": "ألبوم متكامل · داكن مطفي فخم", "description": "8 أيقونات سوداء مطفية بحواف فضية دقيقة مع خلفية أوبسيديان داكنة غير عاكسة للقيادة الليلية.", "accentColor": "#94A3B8", "previewColors": ["#040507", "#16191E", "#94A3B8", "#F8FAFC"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 23, "version": "1.0", "downloadUrl": "themes/packs/stealth-black.zip"}, {"id": "crystal-glass", "type": "bundle", "name": "تيم زجاجي", "subtitle": "ألبوم متكامل · شفافية زجاجية", "description": "8 أيقونات بتأثير الزجاج المصنفر واللمعان الجليدي مع خلفية زجاجية سماوية هادئة.", "accentColor": "#7DD3FC", "previewColors": ["#080F1A", "#0F2030", "#7DD3FC", "#FFFFFF"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 25, "version": "1.0", "downloadUrl": "themes/packs/crystal-glass.zip"}, {"id": "carbon-fiber", "type": "bundle", "name": "تيم كربون فايبر", "subtitle": "ألبوم متكامل · رياضي بنسيج الكربون", "description": "8 أيقونات فولاذية بلمسات حمراء رياضية مع خلفية كربون فايبر منسوجة لشاشة السيارة.", "accentColor": "#EF4444", "previewColors": ["#08090C", "#1E2228", "#EF4444", "#F59E0B"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 121, "version": "1.0", "downloadUrl": "themes/packs/carbon-fiber.zip"}, {"id": "silk-rose", "type": "bundle", "name": "وردي حريري ناعم", "subtitle": "ألبوم متكامل · طابع ناعم وأنيق", "description": "8 أيقونات وردية حريرية ناعمة بلمعة لؤلؤية مع خلفية متدرجة دافئة.", "accentColor": "#F9A8D4", "previewColors": ["#0E0810", "#24101E", "#F9A8D4", "#FEF3C7"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 24, "version": "1.0", "downloadUrl": "themes/packs/silk-rose.zip"}];
+  var FALLBACK_CATALOG = [{"id": "sakura-glow", "type": "bundle", "name": "ساكورا المضيء", "subtitle": "ألبوم متكامل · طابع نسائي ناعم", "description": "8 أيقونات PNG شفافة بدون إطار بتدرج وردي وبنفسجي مع خلفية أستوديو ناعمة ولون تمييز متناسق.", "accentColor": "#F472B6", "previewColors": ["#180C1A", "#F472B6", "#C084FC", "#FDE68A"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 23, "version": "1.0", "downloadUrl": "themes/packs/sakura-glow.zip", "previewIcons": "themes/previews/sakura-glow/icons_preview.png", "previewWallpapers": ["themes/previews/sakura-glow/wallpaper.jpg"]}, {"id": "turbo-neon", "type": "bundle", "name": "توربو نيون", "subtitle": "ألبوم متكامل · رياضي شبابي", "description": "8 أيقونات PNG شفافة بخطوط سماوية وبرتقالية حادة مع خلفية كربونية مضيئة لشاشة السيارة.", "accentColor": "#00E5FF", "previewColors": ["#08101C", "#00E5FF", "#FF3D00", "#76FF03"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 24, "version": "1.0", "downloadUrl": "themes/packs/turbo-neon.zip", "previewIcons": "themes/previews/turbo-neon/icons_preview.png", "previewWallpapers": ["themes/previews/turbo-neon/wallpaper.jpg"]}, {"id": "royal-gold-icons", "type": "icons", "name": "الذهبي الملكي", "subtitle": "ثيم أيقونات فقط · بدون خلفية", "description": "مجموعة 8 أيقونات ذهبية شفافة بدون إطار تعمل فوق أي خلفية تختارها على شاشة السيارة.", "accentColor": "#FFD54F", "previewColors": ["#12100A", "#FFD54F", "#F59E0B", "#FFF8E1"], "iconCount": 8, "hasWallpaper": false, "wallpaperCount": 0, "sizeKb": 14, "version": "1.0", "downloadUrl": "themes/packs/royal-gold-icons.zip", "previewIcons": "themes/previews/royal-gold-icons/icons_preview.png"}, {"id": "night-highway-wallpapers", "type": "wallpaper", "name": "خلفيات الطريق الليلي", "subtitle": "حزمة خلفيات إضافية · 1920×720", "description": "خلفيتان عريضتان بدقة شاشات السيارات (2.67:1) بألوان هادئة غير مشتتة للقيادة الليلية.", "accentColor": "#5ED3A8", "previewColors": ["#0A0E18", "#4FC3F7", "#091410", "#5ED3A8"], "iconCount": 0, "hasWallpaper": true, "wallpaperCount": 2, "sizeKb": 20, "version": "1.0", "downloadUrl": "themes/packs/night-highway-wallpapers.zip", "previewWallpapers": ["themes/previews/night-highway-wallpapers/wallpaper_1.jpg", "themes/previews/night-highway-wallpapers/wallpaper_2.jpg"]}, {"id": "stealth-black", "type": "bundle", "name": "أيقونات بلاك", "subtitle": "ألبوم متكامل · داكن مطفي فخم", "description": "8 أيقونات سوداء مطفية بحواف فضية دقيقة مع خلفية أوبسيديان داكنة غير عاكسة للقيادة الليلية.", "accentColor": "#94A3B8", "previewColors": ["#040507", "#16191E", "#94A3B8", "#F8FAFC"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 23, "version": "1.0", "downloadUrl": "themes/packs/stealth-black.zip", "previewIcons": "themes/previews/stealth-black/icons_preview.png", "previewWallpapers": ["themes/previews/stealth-black/wallpaper.jpg"]}, {"id": "crystal-glass", "type": "bundle", "name": "تيم زجاجي", "subtitle": "ألبوم متكامل · شفافية زجاجية", "description": "8 أيقونات بتأثير الزجاج المصنفر واللمعان الجليدي مع خلفية زجاجية سماوية هادئة.", "accentColor": "#7DD3FC", "previewColors": ["#080F1A", "#0F2030", "#7DD3FC", "#FFFFFF"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 25, "version": "1.0", "downloadUrl": "themes/packs/crystal-glass.zip", "previewIcons": "themes/previews/crystal-glass/icons_preview.png", "previewWallpapers": ["themes/previews/crystal-glass/wallpaper.jpg"]}, {"id": "carbon-fiber", "type": "bundle", "name": "تيم كربون فايبر", "subtitle": "ألبوم متكامل · رياضي بنسيج الكربون", "description": "8 أيقونات فولاذية بلمسات حمراء رياضية مع خلفية كربون فايبر منسوجة لشاشة السيارة.", "accentColor": "#EF4444", "previewColors": ["#08090C", "#1E2228", "#EF4444", "#F59E0B"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 121, "version": "1.0", "downloadUrl": "themes/packs/carbon-fiber.zip", "previewIcons": "themes/previews/carbon-fiber/icons_preview.png", "previewWallpapers": ["themes/previews/carbon-fiber/wallpaper.jpg"]}, {"id": "silk-rose", "type": "bundle", "name": "وردي حريري ناعم", "subtitle": "ألبوم متكامل · طابع ناعم وأنيق", "description": "8 أيقونات وردية حريرية ناعمة بلمعة لؤلؤية مع خلفية متدرجة دافئة.", "accentColor": "#F9A8D4", "previewColors": ["#0E0810", "#24101E", "#F9A8D4", "#FEF3C7"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 24, "version": "1.0", "downloadUrl": "themes/packs/silk-rose.zip", "previewIcons": "themes/previews/silk-rose/icons_preview.png", "previewWallpapers": ["themes/previews/silk-rose/wallpaper.jpg"]}];
   var TYPE_LABELS = { bundle: "ألبوم متكامل", icons: "ثيم أيقونات", wallpaper: "خلفيات" };
   var packsGrid = $("packs-grid");
   var packFilters = $("pack-filters");
@@ -1019,13 +1049,61 @@ footer a{color:var(--muted)}
         '</div>' +
         '<div>' +
           '<div class="pack-meta">' + meta.join("") + '</div>' +
-          '<div style="margin-top:14px">' +
-            '<a class="btn" style="width:100%;justify-content:center" href="' + p.downloadUrl + '" download>⬇ تحميل الحزمة (.zip)</a>' +
+          '<div class="pack-actions">' +
+            '<button type="button" class="btn-ghost" data-preview="' + p.id + '">👁️ معاينة</button>' +
+            '<a class="btn" style="justify-content:center" href="' + p.downloadUrl + '" download>⬇ تحميل</a>' +
           '</div>' +
         '</div>';
       packsGrid.appendChild(card);
     });
   }
+
+
+  var packModal = $("pack-modal"), pmClose = $("pm-close");
+  function openPackPreview(packId){
+    var p = allPacks.find(function(x){ return x.id === packId; });
+    if (!p || !packModal) return;
+    $("pm-title").textContent = p.name;
+    $("pm-sub").textContent = p.subtitle || "";
+    $("pm-desc").textContent = p.description || "";
+    $("pm-dl").href = p.downloadUrl;
+    var stage = $("pm-stage");
+    stage.innerHTML = "";
+    var wps = p.previewWallpapers || [];
+    if (p.previewIcons) {
+      if (wps.length > 0) {
+        var wpImg = document.createElement("img");
+        wpImg.className = "stage-wp";
+        wpImg.src = wps[0];
+        wpImg.alt = "خلفية " + p.name;
+        stage.appendChild(wpImg);
+      }
+      var icImg = document.createElement("img");
+      icImg.className = "stage-icons";
+      icImg.src = p.previewIcons;
+      icImg.alt = "أيقونات " + p.name;
+      stage.appendChild(icImg);
+    } else if (wps.length > 0) {
+      var grid = document.createElement("div");
+      grid.className = "pack-wp-grid";
+      wps.forEach(function(u){
+        var im = document.createElement("img");
+        im.src = u;
+        im.alt = p.name;
+        grid.appendChild(im);
+      });
+      stage.appendChild(grid);
+    }
+    packModal.classList.add("open");
+  }
+  if (packsGrid) {
+    packsGrid.addEventListener("click", function(e){
+      var btn = e.target.closest("[data-preview]");
+      if (btn) openPackPreview(btn.dataset.preview);
+    });
+  }
+  if (pmClose) pmClose.addEventListener("click", function(){ packModal.classList.remove("open"); });
+  if (packModal) packModal.addEventListener("click", function(e){ if (e.target === packModal) packModal.classList.remove("open"); });
 
   if (packFilters) {
     packFilters.addEventListener("click", function(e){

@@ -21,7 +21,11 @@
       "wallpaperCount": 1,
       "sizeKb": 23,
       "version": "1.0",
-      "downloadUrl": "themes/packs/sakura-glow.zip"
+      "downloadUrl": "themes/packs/sakura-glow.zip",
+      "previewIcons": "themes/previews/sakura-glow/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/sakura-glow/wallpaper.jpg"
+      ]
     },
     {
       "id": "turbo-neon",
@@ -41,7 +45,11 @@
       "wallpaperCount": 1,
       "sizeKb": 24,
       "version": "1.0",
-      "downloadUrl": "themes/packs/turbo-neon.zip"
+      "downloadUrl": "themes/packs/turbo-neon.zip",
+      "previewIcons": "themes/previews/turbo-neon/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/turbo-neon/wallpaper.jpg"
+      ]
     },
     {
       "id": "royal-gold-icons",
@@ -61,7 +69,8 @@
       "wallpaperCount": 0,
       "sizeKb": 14,
       "version": "1.0",
-      "downloadUrl": "themes/packs/royal-gold-icons.zip"
+      "downloadUrl": "themes/packs/royal-gold-icons.zip",
+      "previewIcons": "themes/previews/royal-gold-icons/icons_preview.png"
     },
     {
       "id": "night-highway-wallpapers",
@@ -81,7 +90,11 @@
       "wallpaperCount": 2,
       "sizeKb": 20,
       "version": "1.0",
-      "downloadUrl": "themes/packs/night-highway-wallpapers.zip"
+      "downloadUrl": "themes/packs/night-highway-wallpapers.zip",
+      "previewWallpapers": [
+        "themes/previews/night-highway-wallpapers/wallpaper_1.jpg",
+        "themes/previews/night-highway-wallpapers/wallpaper_2.jpg"
+      ]
     },
     {
       "id": "stealth-black",
@@ -101,7 +114,11 @@
       "wallpaperCount": 1,
       "sizeKb": 23,
       "version": "1.0",
-      "downloadUrl": "themes/packs/stealth-black.zip"
+      "downloadUrl": "themes/packs/stealth-black.zip",
+      "previewIcons": "themes/previews/stealth-black/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/stealth-black/wallpaper.jpg"
+      ]
     },
     {
       "id": "crystal-glass",
@@ -121,7 +138,11 @@
       "wallpaperCount": 1,
       "sizeKb": 25,
       "version": "1.0",
-      "downloadUrl": "themes/packs/crystal-glass.zip"
+      "downloadUrl": "themes/packs/crystal-glass.zip",
+      "previewIcons": "themes/previews/crystal-glass/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/crystal-glass/wallpaper.jpg"
+      ]
     },
     {
       "id": "carbon-fiber",
@@ -141,7 +162,11 @@
       "wallpaperCount": 1,
       "sizeKb": 121,
       "version": "1.0",
-      "downloadUrl": "themes/packs/carbon-fiber.zip"
+      "downloadUrl": "themes/packs/carbon-fiber.zip",
+      "previewIcons": "themes/previews/carbon-fiber/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/carbon-fiber/wallpaper.jpg"
+      ]
     },
     {
       "id": "silk-rose",
@@ -161,7 +186,11 @@
       "wallpaperCount": 1,
       "sizeKb": 24,
       "version": "1.0",
-      "downloadUrl": "themes/packs/silk-rose.zip"
+      "downloadUrl": "themes/packs/silk-rose.zip",
+      "previewIcons": "themes/previews/silk-rose/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/silk-rose/wallpaper.jpg"
+      ]
     }
   ]
 }
