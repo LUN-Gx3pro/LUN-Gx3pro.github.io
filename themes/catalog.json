@@ -4,6 +4,30 @@
   "baseUrl": "https://lun-gx3pro.github.io/themes/",
   "items": [
     {
+      "id": "coolray-white-wallpapers",
+      "type": "wallpaper",
+      "name": "كولوراي سوبر ماكس البيضاء",
+      "subtitle": "خلفيات سيارة حقيقية · 1920×720",
+      "description": "خلفيتان عاليتا الدقة لسيارة جيلي كولوراي سوبر ماكس البيضاء (استوديو ليلي + طريق ساحلي) مصممتان لشاشات السيارات.",
+      "accentColor": "#38BDF8",
+      "previewColors": [
+        "#070B10",
+        "#F8FAFC",
+        "#38BDF8",
+        "#F59E0B"
+      ],
+      "iconCount": 0,
+      "hasWallpaper": true,
+      "wallpaperCount": 2,
+      "sizeKb": 439,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/coolray-white-wallpapers.zip",
+      "previewWallpapers": [
+        "themes/previews/coolray-white-wallpapers/wallpaper_1.jpg",
+        "themes/previews/coolray-white-wallpapers/wallpaper_2.jpg"
+      ]
+    },
+    {
       "id": "sakura-glow",
       "type": "bundle",
       "name": "ساكورا المضيء",
@@ -19,7 +43,7 @@
       "iconCount": 8,
       "hasWallpaper": true,
       "wallpaperCount": 1,
-      "sizeKb": 23,
+      "sizeKb": 307,
       "version": "1.0",
       "downloadUrl": "themes/packs/sakura-glow.zip",
       "previewIcons": "themes/previews/sakura-glow/icons_preview.png",
@@ -43,7 +67,7 @@
       "iconCount": 8,
       "hasWallpaper": true,
       "wallpaperCount": 1,
-      "sizeKb": 24,
+      "sizeKb": 325,
       "version": "1.0",
       "downloadUrl": "themes/packs/turbo-neon.zip",
       "previewIcons": "themes/previews/turbo-neon/icons_preview.png",
@@ -75,9 +99,9 @@
     {
       "id": "night-highway-wallpapers",
       "type": "wallpaper",
-      "name": "خلفيات الطريق الليلي",
-      "subtitle": "حزمة خلفيات إضافية · 1920×720",
-      "description": "خلفيتان عريضتان بدقة شاشات السيارات (2.67:1) بألوان هادئة غير مشتتة للقيادة الليلية.",
+      "name": "خلفيات رقمية نيون وحرير",
+      "subtitle": "خلفيات رقمية عريضة · 1920×720",
+      "description": "خلفيتان رقميتان ثلاثيتا الأبعاد بدقة 1920×720 بألوان السيان الزمردي والوردي الذهبي لشاشة السيارة.",
       "accentColor": "#5ED3A8",
       "previewColors": [
         "#0A0E18",
@@ -88,7 +112,7 @@
       "iconCount": 0,
       "hasWallpaper": true,
       "wallpaperCount": 2,
-      "sizeKb": 20,
+      "sizeKb": 585,
       "version": "1.0",
       "downloadUrl": "themes/packs/night-highway-wallpapers.zip",
       "previewWallpapers": [
@@ -112,7 +136,7 @@
       "iconCount": 8,
       "hasWallpaper": true,
       "wallpaperCount": 1,
-      "sizeKb": 23,
+      "sizeKb": 210,
       "version": "1.0",
       "downloadUrl": "themes/packs/stealth-black.zip",
       "previewIcons": "themes/previews/stealth-black/icons_preview.png",
@@ -136,7 +160,7 @@
       "iconCount": 8,
       "hasWallpaper": true,
       "wallpaperCount": 1,
-      "sizeKb": 25,
+      "sizeKb": 210,
       "version": "1.0",
       "downloadUrl": "themes/packs/crystal-glass.zip",
       "previewIcons": "themes/previews/crystal-glass/icons_preview.png",
@@ -160,7 +184,7 @@
       "iconCount": 8,
       "hasWallpaper": true,
       "wallpaperCount": 1,
-      "sizeKb": 121,
+      "sizeKb": 499,
       "version": "1.0",
       "downloadUrl": "themes/packs/carbon-fiber.zip",
       "previewIcons": "themes/previews/carbon-fiber/icons_preview.png",
@@ -184,12 +208,108 @@
       "iconCount": 8,
       "hasWallpaper": true,
       "wallpaperCount": 1,
-      "sizeKb": 24,
+      "sizeKb": 316,
       "version": "1.0",
       "downloadUrl": "themes/packs/silk-rose.zip",
       "previewIcons": "themes/previews/silk-rose/icons_preview.png",
       "previewWallpapers": [
         "themes/previews/silk-rose/wallpaper.jpg"
+      ]
+    },
+    {
+      "id": "solar-duotone",
+      "type": "bundle",
+      "name": "سولار سماوي ثنائي اللون",
+      "subtitle": "ألبوم متكامل · مكتبة Solar Icons (Apache-2.0)",
+      "description": "8 أيقونات احترافية من مكتبة Solar Bold Duotone باللون السماوي المضيء مع خلفية داكنة متناسقة.",
+      "accentColor": "#38BDF8",
+      "previewColors": [
+        "#07111A",
+        "#0EA5E9",
+        "#38BDF8",
+        "#E0F2FE"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 399,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/solar-duotone.zip",
+      "previewIcons": "themes/previews/solar-duotone/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/solar-duotone/wallpaper.jpg"
+      ]
+    },
+    {
+      "id": "solar-line-gold",
+      "type": "bundle",
+      "name": "سولار خطي ذهبي",
+      "subtitle": "ألبوم متكامل · خطوط أنيقة (Solar Line Duotone)",
+      "description": "8 أيقونات خطية رفيعة باللون الذهبي الدافئ من مكتبة Solar مع خلفية ليلية فاخرة.",
+      "accentColor": "#FBBF24",
+      "previewColors": [
+        "#120E06",
+        "#D97706",
+        "#FBBF24",
+        "#FEF3C7"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 405,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/solar-line-gold.zip",
+      "previewIcons": "themes/previews/solar-line-gold/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/solar-line-gold/wallpaper.jpg"
+      ]
+    },
+    {
+      "id": "iconpark-multicolor",
+      "type": "bundle",
+      "name": "آيكون بارك ملوّن",
+      "subtitle": "ألبوم متكامل · مكتبة IconPark (Apache-2.0)",
+      "description": "8 أيقونات ملوّنة واضحة وعصرية من مكتبة IconPark مفتوحة المصدر برخصة Apache-2.0.",
+      "accentColor": "#34D399",
+      "previewColors": [
+        "#091512",
+        "#10B981",
+        "#3B82F6",
+        "#F59E0B"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 392,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/iconpark-multicolor.zip",
+      "previewIcons": "themes/previews/iconpark-multicolor/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/iconpark-multicolor/wallpaper.jpg"
+      ]
+    },
+    {
+      "id": "noto-vivid",
+      "type": "bundle",
+      "name": "نوتو ملوّن ثلاثي الأبعاد",
+      "subtitle": "ألبوم متكامل · Google Noto Color (Apache-2.0)",
+      "description": "8 أيقونات ملوّنة زاهية وسهلة التمييز أثناء القيادة من مكتبة Google Noto Color Emoji.",
+      "accentColor": "#FB923C",
+      "previewColors": [
+        "#16100B",
+        "#FB923C",
+        "#38BDF8",
+        "#A3E635"
+      ],
+      "iconCount": 8,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 554,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/noto-vivid.zip",
+      "previewIcons": "themes/previews/noto-vivid/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/noto-vivid/wallpaper.jpg"
       ]
     }
   ]
