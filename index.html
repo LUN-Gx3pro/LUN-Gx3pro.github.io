@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'self' https://github.com;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LUN-Gx3pro — واجهة القيادة لشاشة سيارتك</title>
 <meta name="description" content="LUN-Gx3pro: تطبيق (لانشر) مستقل يعمل على هاتفك لعرض واجهة القيادة وعكس الشاشة على السيارات التي تدعم CarbitLink و EasyConnection و QDLink، لاسلكياً أو بالكابل. مفتوح المصدر GPL-3.0، وليس تابعاً لأي شركة سيارات.">
@@ -21,6 +23,7 @@
   --line:rgba(94,211,168,.16); --line-2:rgba(255,255,255,.07);
   --mint:#5ED3A8; --green:#4DE8A8; --blue:#3C9BFF; --sky:#4FC3F7;
   --text:#E2E8F0; --muted:#94A3B8; --faint:#64748B;
+  --border:var(--line-2); --ink:var(--text);
   --radius:18px;
   --font:"Cairo","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
 }
@@ -28,7 +31,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
-  line-height:1.75;font-size:16px;overflow-x:hidden;
+  line-height:1.75;font-size:16px;overflow-x:clip;
   background-image:
     radial-gradient(900px 480px at 85% -8%,rgba(60,155,255,.13),transparent 60%),
     radial-gradient(900px 520px at 8% 4%,rgba(77,232,168,.12),transparent 60%);
@@ -59,10 +62,19 @@ header.nav{
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);font-size:1.1rem;white-space:nowrap}
 .brand:hover{text-decoration:none}
 .brand svg{width:34px;height:auto;flex:none}
+.skip-link{position:absolute;inset-inline-start:12px;top:-120px;z-index:200;background:var(--mint);color:#04130D;padding:10px 16px;border-radius:10px;font-weight:800;transition:top .15s}
+.skip-link:focus{top:12px}
+.nav .wrap{position:relative}
+.nav-toggle{display:none;margin-inline-start:auto;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--text);font-size:1.3rem;cursor:pointer}
 .nav nav{margin-inline-start:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .nav nav a{color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:600;font-size:.93rem;white-space:nowrap}
 .nav nav a:hover{color:var(--text);background:rgba(255,255,255,.05);text-decoration:none}
-@media (max-width:820px){.nav nav a:not(.nav-cta){display:none}}
+@media (max-width:880px){
+  .nav-toggle{display:inline-flex}
+  .nav nav{display:none;position:absolute;top:100%;inset-inline:0;background:rgba(11,13,14,.97);border:1px solid var(--line-2);border-radius:16px;padding:12px;flex-direction:column;align-items:stretch;gap:6px;box-shadow:0 20px 45px rgba(0,0,0,.65);margin-top:8px}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:11px 14px;min-height:44px;display:flex;align-items:center}
+}
 .nav-cta{background:linear-gradient(90deg,rgba(77,232,168,.18),rgba(60,155,255,.18));color:var(--text)!important;border:1px solid var(--line)}
 
 /* ---------- hero ---------- */
@@ -297,7 +309,7 @@ footer a{color:var(--muted)}
 
     /* ---------- packs hub ---------- */
     .pack-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-    .packs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin-top:20px}
+    .packs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:16px;margin-top:20px}
     .pack-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:20px;border-radius:18px;background:rgba(21,26,29,.88);border:1px solid var(--border);transition:transform .2s,border-color .2s}
     .pack-card:hover{transform:translateY(-2px);border-color:rgba(94,211,168,.4)}
     .pack-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -314,22 +326,47 @@ footer a{color:var(--muted)}
 
 
     .pack-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-    .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:.2s}
+    @media (max-width:400px){.pack-actions{grid-template-columns:1fr}}
+    .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:.2s}
     .btn-ghost:hover{border-color:var(--mint);background:rgba(94,211,168,.1)}
     .pack-modal{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,10,.82);backdrop-filter:blur(10px)}
     .pack-modal.open{display:flex}
     .pack-modal-box{width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:22px;background:#12171A;border:1px solid rgba(94,211,168,.3);padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
     .pack-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-    .pack-modal-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.2rem;cursor:pointer}
+    .pack-modal-close{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.2rem;cursor:pointer}
     .pack-stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,#0d1216,#172026);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px}
     .pack-stage img.stage-wp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
     .pack-stage img.stage-icons{position:relative;z-index:2;max-width:100%;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.65))}
-    .pack-wp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;width:100%;position:relative;z-index:2}
+    .pack-wp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;width:100%;position:relative;z-index:2}
     .pack-wp-grid img{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.15);display:block}
 
+
+/* ---------- cockpit texture & upgraded UI ---------- */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:linear-gradient(rgba(94,211,168,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(94,211,168,.03) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 15%,#000 35%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 15%,#000 35%,transparent 100%);
+}
+header.nav.scrolled{background:rgba(9,11,12,.9);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media (hover:hover) and (pointer:fine){
+  .card{transition:transform .2s ease,border-color .2s ease}
+  .feature:hover,.w-step:hover{transform:translateY(-2px);border-color:rgba(94,211,168,.28)}
+}
+.pack-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+.pack-toolbar .pack-filters{margin-top:0}
+.pack-search{
+  min-width:min(260px,100%);flex:0 1 280px;padding:10px 14px;border-radius:12px;
+  border:1px solid var(--line-2);background:rgba(0,0,0,.35);color:var(--text);
+  font-family:inherit;font-size:.92rem;min-height:42px;
+}
+.pack-search:focus{outline:none;border-color:var(--mint);background:rgba(0,0,0,.5)}
+.pack-empty{grid-column:1/-1;text-align:center;padding:28px;border-radius:16px;border:1px dashed var(--line-2);color:var(--muted)}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#top">تخطي إلى المحتوى</a>
 
 <header class="nav">
   <div class="wrap">
@@ -337,7 +374,8 @@ footer a{color:var(--muted)}
       <svg viewBox="10 10 380 340" aria-hidden="true"><path d="M170.6 37Q200 20 229.4 37L309.1 83Q338.6 100 338.6 134L338.6 226Q338.6 260 309.1 277L229.4 323Q200 340 170.6 323L90.9 277Q61.4 260 61.4 226L61.4 134Q61.4 100 90.9 83Z" fill="none" stroke="#4DE8A8" stroke-width="26" stroke-linejoin="round"/><path d="M158 140V206H216" fill="none" stroke="#3C9BFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
       LUN-Gx3pro
     </a>
-    <nav aria-label="التنقل الرئيسي">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="فتح قائمة التنقل">☰</button>
+    <nav id="main-nav" aria-label="التنقل الرئيسي">
       <a href="#features">المزايا</a>
       <a href="#wizard">الإعداد السريع</a>
       <a href="#themes">الثيمات</a>
@@ -345,7 +383,7 @@ footer a{color:var(--muted)}
       <a href="#security">الأمان</a>
       <a href="#faq">أسئلة</a>
       <a href="#suggest">الاقتراحات</a>
-      <a class="nav-cta" href="#download">تحميل v1.7.14</a>
+      <a class="nav-cta" id="nav-cta" href="#download">تحميل v1.7.14</a>
     </nav>
   </div>
 </header>
@@ -368,7 +406,7 @@ footer a{color:var(--muted)}
         <span class="badge">قرآن · راديو · YouTube Kids</span>
       </div>
       <div class="cta-row">
-        <a class="btn" id="dl-btn" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener">
+        <a class="btn" id="dl-btn" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true">⬇</span><span id="dl-label">تحميل آخر نسخة مستقرة</span>
         </a>
         <a class="btn ghost" href="#themes">جرّب واجهة السيارة</a>
@@ -500,14 +538,14 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <span class="kicker">التحميل</span>
     <h2>آخر نسخة مستقرة</h2>
-    <p class="lead">الملف يُنزَّل مباشرة من مستودع الإصدارات الرسمي <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener">LUN-Gx3pro-Releases</a> على GitHub.</p>
+    <p class="lead">الملف يُنزَّل مباشرة من مستودع الإصدارات الرسمي <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener noreferrer">LUN-Gx3pro-Releases</a> على GitHub.</p>
     <div class="dl">
       <div class="card dl-main reveal">
         <h3 id="rel-title" class="skeleton">جارٍ جلب آخر إصدار…</h3>
         <div class="rel-meta" id="rel-meta"></div>
         <div class="cta-row">
-          <a class="btn" id="dl-btn-2" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener"><span aria-hidden="true">⬇</span><span id="dl-label-2">تحميل APK</span></a>
-          <a class="btn ghost" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener">كل الإصدارات</a>
+          <a class="btn" id="dl-btn-2" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⬇</span><span id="dl-label-2">تحميل APK</span></a>
+          <a class="btn ghost" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener noreferrer">كل الإصدارات</a>
         </div>
         <div class="hash" id="rel-hash" hidden></div>
         <ul class="notes" id="rel-notes" aria-label="ملاحظات الإصدار"></ul>
@@ -517,7 +555,7 @@ footer a{color:var(--muted)}
         <ol class="steps">
           <li><b>نزّل ملف APK</b> واسمح لمتصفحك بتثبيت التطبيقات من مصادر غير معروفة عند طلب الأندرويد.</li>
           <li><b>أكمل معالج الإعداد (6 خطوات):</b> اختر سيارتك، ناقل الحركة، هوية الشاشة، الثيم، والصلاحيات الأساسية.</li>
-          <li><b>فعّل وضع المطوّر في أندرويد أوتو:</b> افتح إعداداته واضغط على «الإصدار» عشر مرات ثم فعّل خادم وحدة الرأس.</li>
+          <li><b>امنح الصلاحيات المطلوبة:</b> فعّل صلاحية إمكانية الوصول (Accessibility) والموقع والإشعارات لتمكين اللمس من شاشة السيارة.</li>
           <li><b>في التطبيق:</b> تأكد من إضاءة مؤشرات البلوتوث والواي فاي والـ GPS ثم اضغط زر <b>الاتصال</b>.</li>
           <li><b>اتصل بالسيارة:</b> لاسلكياً عبر صفحة «ربط الهاتف» أو بكابل USB واختر LUN-Gx3pro مع «دائماً».</li>
         </ol>
@@ -526,7 +564,6 @@ footer a{color:var(--muted)}
 
     <div class="gpl-box reveal">
       <p>تطبيق <strong>LUN-Gx3pro</strong> مفتوح المصدر ومجاني بالكامل تحت رخصة <strong>GNU GPL-3.0</strong> (مشروع مستقل من طرف ثالث ولا يتبع لشركات السيارات).</p>
-      <a class="btn ghost" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases" target="_blank" rel="noopener">💻 الكود المصدري العام على GitHub</a>
     </div>
   </div>
 </section>
@@ -627,11 +664,14 @@ footer a{color:var(--muted)}
     <h2>حزم الثيمات والأيقونات والخلفيات</h2>
     <p class="lead">حمّل حزم أيقونات إضافية شفافة بدون إطار، أو خلفيات عريضة لشاشة السيارة، أو ألبومات متكاملة جاهزة للاستيراد في التحديث القادم من التطبيق.</p>
 
-    <div class="pack-filters" id="pack-filters" role="group" aria-label="تصفية الحزم">
-      <button type="button" class="chip" data-filter="all" aria-pressed="true">الكل</button>
-      <button type="button" class="chip" data-filter="bundle" aria-pressed="false">ألبومات متكاملة</button>
-      <button type="button" class="chip" data-filter="icons" aria-pressed="false">ثيمات أيقونات</button>
-      <button type="button" class="chip" data-filter="wallpaper" aria-pressed="false">خلفيات</button>
+    <div class="pack-toolbar">
+      <div class="pack-filters" id="pack-filters" role="group" aria-label="تصفية الحزم">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">الكل</button>
+        <button type="button" class="chip" data-filter="bundle" aria-pressed="false">ألبومات متكاملة</button>
+        <button type="button" class="chip" data-filter="icons" aria-pressed="false">ثيمات أيقونات</button>
+        <button type="button" class="chip" data-filter="wallpaper" aria-pressed="false">خلفيات</button>
+      </div>
+      <input type="search" class="pack-search" id="pack-search" placeholder="ابحث عن حزمة ثيم أو خلفية..." aria-label="بحث في حزم الثيمات">
     </div>
 
     <div class="packs-grid" id="packs-grid"></div>
@@ -723,7 +763,7 @@ footer a{color:var(--muted)}
         <summary>كيف تتأكد من أمان الملف المنزّل</summary>
         <div class="det-body">
           <ul style="margin:0;padding-inline-start:20px">
-            <li>نزّل APK من هذه الصفحة أو من <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener">صفحة الإصدارات الرسمية</a> فقط.</li>
+            <li>نزّل APK من هذه الصفحة أو من <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener noreferrer">صفحة الإصدارات الرسمية</a> فقط.</li>
             <li>قارن بصمة <code>SHA-256</code> الظاهرة في بطاقة التحميل ببصمة الملف على جهازك.</li>
             <li>المشروع مبني ومُراجع مفتوحاً وفق ترخيص GNU GPL-3.0.</li>
           </ul>
@@ -799,10 +839,9 @@ footer a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <div class="row">
-      <div><b style="color:var(--text)">LUN-Gx3pro</b> · مفتوح المصدر بترخيص <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a></div>
+      <div><b style="color:var(--text)">LUN-Gx3pro</b> · مفتوح المصدر بترخيص <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GPL-3.0</a></div>
       <div style="display:flex;gap:18px;flex-wrap:wrap">
-        <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener">الإصدارات</a>
-        <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases" target="_blank" rel="noopener">الكود المصدري</a>
+        <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener noreferrer">الإصدارات</a>
         <a href="#security">الأمان</a>
         <a href="#suggest">الاقتراحات</a>
         <a href="#top">للأعلى ↑</a>
@@ -857,6 +896,7 @@ footer a{color:var(--muted)}
     var label = "تحميل " + LRI + tag + (size ? " · " + size : "") + PDI;
     ["dl-btn","dl-btn-2"].forEach(function(id){ $(id).href = url; });
     $("dl-label").textContent = label;
+    if ($("nav-cta")) $("nav-cta").textContent = "تحميل " + tag;
     $("dl-label-2").textContent = apk ? "تحميل APK" : "صفحة الإصدار";
     $("hero-note").textContent = "آخر إصدار رسمي: " + LRI + tag + PDI + (rel.published_at ? " — " + fmtDate(rel.published_at) : "");
 
@@ -1022,42 +1062,113 @@ footer a{color:var(--muted)}
 
 
   /* ---------- themes & wallpapers catalog ---------- */
-  var FALLBACK_CATALOG = [{"id": "sakura-glow", "type": "bundle", "name": "ساكورا المضيء", "subtitle": "ألبوم متكامل · طابع نسائي ناعم", "description": "8 أيقونات PNG شفافة بدون إطار بتدرج وردي وبنفسجي مع خلفية أستوديو ناعمة ولون تمييز متناسق.", "accentColor": "#F472B6", "previewColors": ["#180C1A", "#F472B6", "#C084FC", "#FDE68A"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 23, "version": "1.0", "downloadUrl": "themes/packs/sakura-glow.zip", "previewIcons": "themes/previews/sakura-glow/icons_preview.png", "previewWallpapers": ["themes/previews/sakura-glow/wallpaper.jpg"]}, {"id": "turbo-neon", "type": "bundle", "name": "توربو نيون", "subtitle": "ألبوم متكامل · رياضي شبابي", "description": "8 أيقونات PNG شفافة بخطوط سماوية وبرتقالية حادة مع خلفية كربونية مضيئة لشاشة السيارة.", "accentColor": "#00E5FF", "previewColors": ["#08101C", "#00E5FF", "#FF3D00", "#76FF03"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 24, "version": "1.0", "downloadUrl": "themes/packs/turbo-neon.zip", "previewIcons": "themes/previews/turbo-neon/icons_preview.png", "previewWallpapers": ["themes/previews/turbo-neon/wallpaper.jpg"]}, {"id": "royal-gold-icons", "type": "icons", "name": "الذهبي الملكي", "subtitle": "ثيم أيقونات فقط · بدون خلفية", "description": "مجموعة 8 أيقونات ذهبية شفافة بدون إطار تعمل فوق أي خلفية تختارها على شاشة السيارة.", "accentColor": "#FFD54F", "previewColors": ["#12100A", "#FFD54F", "#F59E0B", "#FFF8E1"], "iconCount": 8, "hasWallpaper": false, "wallpaperCount": 0, "sizeKb": 14, "version": "1.0", "downloadUrl": "themes/packs/royal-gold-icons.zip", "previewIcons": "themes/previews/royal-gold-icons/icons_preview.png"}, {"id": "night-highway-wallpapers", "type": "wallpaper", "name": "خلفيات الطريق الليلي", "subtitle": "حزمة خلفيات إضافية · 1920×720", "description": "خلفيتان عريضتان بدقة شاشات السيارات (2.67:1) بألوان هادئة غير مشتتة للقيادة الليلية.", "accentColor": "#5ED3A8", "previewColors": ["#0A0E18", "#4FC3F7", "#091410", "#5ED3A8"], "iconCount": 0, "hasWallpaper": true, "wallpaperCount": 2, "sizeKb": 20, "version": "1.0", "downloadUrl": "themes/packs/night-highway-wallpapers.zip", "previewWallpapers": ["themes/previews/night-highway-wallpapers/wallpaper_1.jpg", "themes/previews/night-highway-wallpapers/wallpaper_2.jpg"]}, {"id": "stealth-black", "type": "bundle", "name": "أيقونات بلاك", "subtitle": "ألبوم متكامل · داكن مطفي فخم", "description": "8 أيقونات سوداء مطفية بحواف فضية دقيقة مع خلفية أوبسيديان داكنة غير عاكسة للقيادة الليلية.", "accentColor": "#94A3B8", "previewColors": ["#040507", "#16191E", "#94A3B8", "#F8FAFC"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 23, "version": "1.0", "downloadUrl": "themes/packs/stealth-black.zip", "previewIcons": "themes/previews/stealth-black/icons_preview.png", "previewWallpapers": ["themes/previews/stealth-black/wallpaper.jpg"]}, {"id": "crystal-glass", "type": "bundle", "name": "تيم زجاجي", "subtitle": "ألبوم متكامل · شفافية زجاجية", "description": "8 أيقونات بتأثير الزجاج المصنفر واللمعان الجليدي مع خلفية زجاجية سماوية هادئة.", "accentColor": "#7DD3FC", "previewColors": ["#080F1A", "#0F2030", "#7DD3FC", "#FFFFFF"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 25, "version": "1.0", "downloadUrl": "themes/packs/crystal-glass.zip", "previewIcons": "themes/previews/crystal-glass/icons_preview.png", "previewWallpapers": ["themes/previews/crystal-glass/wallpaper.jpg"]}, {"id": "carbon-fiber", "type": "bundle", "name": "تيم كربون فايبر", "subtitle": "ألبوم متكامل · رياضي بنسيج الكربون", "description": "8 أيقونات فولاذية بلمسات حمراء رياضية مع خلفية كربون فايبر منسوجة لشاشة السيارة.", "accentColor": "#EF4444", "previewColors": ["#08090C", "#1E2228", "#EF4444", "#F59E0B"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 121, "version": "1.0", "downloadUrl": "themes/packs/carbon-fiber.zip", "previewIcons": "themes/previews/carbon-fiber/icons_preview.png", "previewWallpapers": ["themes/previews/carbon-fiber/wallpaper.jpg"]}, {"id": "silk-rose", "type": "bundle", "name": "وردي حريري ناعم", "subtitle": "ألبوم متكامل · طابع ناعم وأنيق", "description": "8 أيقونات وردية حريرية ناعمة بلمعة لؤلؤية مع خلفية متدرجة دافئة.", "accentColor": "#F9A8D4", "previewColors": ["#0E0810", "#24101E", "#F9A8D4", "#FEF3C7"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 24, "version": "1.0", "downloadUrl": "themes/packs/silk-rose.zip", "previewIcons": "themes/previews/silk-rose/icons_preview.png", "previewWallpapers": ["themes/previews/silk-rose/wallpaper.jpg"]}];
+  var FALLBACK_CATALOG = [{"id": "apple-carplay", "type": "bundle", "name": "ستايل آبل (CarPlay)", "subtitle": "ألبوم متكامل · 12 أيقونة Squircle", "description": "12 أيقونة مربعة ناعمة الحواف بأسلوب آبل iOS/CarPlay مع خلفية داكنة عريضة متناسقة لجميع أزرار الشاشة.", "accentColor": "#0A84FF", "previewColors": ["#070B14", "#0A84FF", "#34C759", "#FF3B30"], "iconCount": 12, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 1182, "version": "1.0", "downloadUrl": "themes/packs/apple-carplay.zip", "previewIcons": "themes/previews/apple-carplay/icons_preview.png", "previewWallpapers": ["themes/previews/apple-carplay/wallpaper.jpg"]}, {"id": "piano-tiles", "type": "bundle", "name": "مربعات البيانو", "subtitle": "ألبوم متكامل · 12 مربعاً متراصاً", "description": "12 أيقونة مربعة كبيرة متقاربة بالتناوب بين الأسود اللامع والأبيض العاجي مثل مفاتيح البيانو مع خلفية أوبسيديان هادئة.", "accentColor": "#E2E8F0", "previewColors": ["#0B0C0E", "#FFFFFF", "#111827", "#38BDF8"], "iconCount": 12, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 949, "version": "1.0", "downloadUrl": "themes/packs/piano-tiles.zip", "previewIcons": "themes/previews/piano-tiles/icons_preview.png", "previewWallpapers": ["themes/previews/piano-tiles/wallpaper.jpg"]}, {"id": "brushed-steel", "type": "bundle", "name": "معدن مصقول", "subtitle": "ألبوم متكامل · 12 أيقونة معدنية", "description": "12 أيقونة من الألمنيوم المصقول بنقوش سوداء حادة وأشكال متنوعة مع خلفية معدن داكن مصقول.", "accentColor": "#CBD5E1", "previewColors": ["#121315", "#CBD5E1", "#64748B", "#0F172A"], "iconCount": 12, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 1194, "version": "1.0", "downloadUrl": "themes/packs/brushed-steel.zip", "previewIcons": "themes/previews/brushed-steel/icons_preview.png", "previewWallpapers": ["themes/previews/brushed-steel/wallpaper.jpg"]}, {"id": "sakura-glow", "type": "bundle", "name": "ساكورا المضيء", "subtitle": "ألبوم متكامل · طابع نسائي ناعم", "description": "8 أيقونات PNG شفافة بدون إطار بتدرج وردي وبنفسجي مع خلفية أستوديو ناعمة ولون تمييز متناسق.", "accentColor": "#F472B6", "previewColors": ["#180C1A", "#F472B6", "#C084FC", "#FDE68A"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 23, "version": "1.0", "downloadUrl": "themes/packs/sakura-glow.zip", "previewIcons": "themes/previews/sakura-glow/icons_preview.png", "previewWallpapers": ["themes/previews/sakura-glow/wallpaper.jpg"]}, {"id": "turbo-neon", "type": "bundle", "name": "توربو نيون", "subtitle": "ألبوم متكامل · رياضي شبابي", "description": "8 أيقونات PNG شفافة بخطوط سماوية وبرتقالية حادة مع خلفية كربونية مضيئة لشاشة السيارة.", "accentColor": "#00E5FF", "previewColors": ["#08101C", "#00E5FF", "#FF3D00", "#76FF03"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 24, "version": "1.0", "downloadUrl": "themes/packs/turbo-neon.zip", "previewIcons": "themes/previews/turbo-neon/icons_preview.png", "previewWallpapers": ["themes/previews/turbo-neon/wallpaper.jpg"]}, {"id": "royal-gold-icons", "type": "icons", "name": "الذهبي الملكي", "subtitle": "ثيم أيقونات فقط · بدون خلفية", "description": "مجموعة 8 أيقونات ذهبية شفافة بدون إطار تعمل فوق أي خلفية تختارها على شاشة السيارة.", "accentColor": "#FFD54F", "previewColors": ["#12100A", "#FFD54F", "#F59E0B", "#FFF8E1"], "iconCount": 8, "hasWallpaper": false, "wallpaperCount": 0, "sizeKb": 14, "version": "1.0", "downloadUrl": "themes/packs/royal-gold-icons.zip", "previewIcons": "themes/previews/royal-gold-icons/icons_preview.png"}, {"id": "night-highway-wallpapers", "type": "wallpaper", "name": "خلفيات الطريق الليلي", "subtitle": "حزمة خلفيات إضافية · 1920×720", "description": "خلفيتان عريضتان بدقة شاشات السيارات (2.67:1) بألوان هادئة غير مشتتة للقيادة الليلية.", "accentColor": "#5ED3A8", "previewColors": ["#0A0E18", "#4FC3F7", "#091410", "#5ED3A8"], "iconCount": 0, "hasWallpaper": true, "wallpaperCount": 2, "sizeKb": 20, "version": "1.0", "downloadUrl": "themes/packs/night-highway-wallpapers.zip", "previewWallpapers": ["themes/previews/night-highway-wallpapers/wallpaper_1.jpg", "themes/previews/night-highway-wallpapers/wallpaper_2.jpg"]}, {"id": "stealth-black", "type": "bundle", "name": "أيقونات بلاك", "subtitle": "ألبوم متكامل · داكن مطفي فخم", "description": "8 أيقونات سوداء مطفية بحواف فضية دقيقة مع خلفية أوبسيديان داكنة غير عاكسة للقيادة الليلية.", "accentColor": "#94A3B8", "previewColors": ["#040507", "#16191E", "#94A3B8", "#F8FAFC"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 23, "version": "1.0", "downloadUrl": "themes/packs/stealth-black.zip", "previewIcons": "themes/previews/stealth-black/icons_preview.png", "previewWallpapers": ["themes/previews/stealth-black/wallpaper.jpg"]}, {"id": "crystal-glass", "type": "bundle", "name": "تيم زجاجي", "subtitle": "ألبوم متكامل · شفافية زجاجية", "description": "8 أيقونات بتأثير الزجاج المصنفر واللمعان الجليدي مع خلفية زجاجية سماوية هادئة.", "accentColor": "#7DD3FC", "previewColors": ["#080F1A", "#0F2030", "#7DD3FC", "#FFFFFF"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 25, "version": "1.0", "downloadUrl": "themes/packs/crystal-glass.zip", "previewIcons": "themes/previews/crystal-glass/icons_preview.png", "previewWallpapers": ["themes/previews/crystal-glass/wallpaper.jpg"]}, {"id": "carbon-fiber", "type": "bundle", "name": "تيم كربون فايبر", "subtitle": "ألبوم متكامل · رياضي بنسيج الكربون", "description": "8 أيقونات فولاذية بلمسات حمراء رياضية مع خلفية كربون فايبر منسوجة لشاشة السيارة.", "accentColor": "#EF4444", "previewColors": ["#08090C", "#1E2228", "#EF4444", "#F59E0B"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 121, "version": "1.0", "downloadUrl": "themes/packs/carbon-fiber.zip", "previewIcons": "themes/previews/carbon-fiber/icons_preview.png", "previewWallpapers": ["themes/previews/carbon-fiber/wallpaper.jpg"]}, {"id": "silk-rose", "type": "bundle", "name": "وردي حريري ناعم", "subtitle": "ألبوم متكامل · طابع ناعم وأنيق", "description": "8 أيقونات وردية حريرية ناعمة بلمعة لؤلؤية مع خلفية متدرجة دافئة.", "accentColor": "#F9A8D4", "previewColors": ["#0E0810", "#24101E", "#F9A8D4", "#FEF3C7"], "iconCount": 8, "hasWallpaper": true, "wallpaperCount": 1, "sizeKb": 24, "version": "1.0", "downloadUrl": "themes/packs/silk-rose.zip", "previewIcons": "themes/previews/silk-rose/icons_preview.png", "previewWallpapers": ["themes/previews/silk-rose/wallpaper.jpg"]}];
   var TYPE_LABELS = { bundle: "ألبوم متكامل", icons: "ثيم أيقونات", wallpaper: "خلفيات" };
   var packsGrid = $("packs-grid");
   var packFilters = $("pack-filters");
   var allPacks = FALLBACK_CATALOG;
   var activeFilter = "all";
+  var searchQuery = "";
 
+  function safeRelUrl(u){
+    var s = String(u || "").trim();
+    return /^themes\/[a-zA-Z0-9_\-\/\.]+$/.test(s) ? s : "#";
+  }
+  function safeHex(c){
+    var s = String(c || "").trim();
+    return /^#[0-9a-fA-F]{3,8}$/.test(s) ? s : "#5ED3A8";
+  }
   function renderPacks(){
     if (!packsGrid) return;
-    var items = activeFilter === "all" ? allPacks : allPacks.filter(function(p){ return p.type === activeFilter; });
-    packsGrid.innerHTML = "";
+    var items = allPacks.filter(function(p){
+      if (activeFilter !== "all" && p.type !== activeFilter) return false;
+      if (searchQuery) {
+        var hay = (String(p.name || "") + " " + String(p.subtitle || "") + " " + String(p.description || "")).toLowerCase();
+        if (hay.indexOf(searchQuery) === -1) return false;
+      }
+      return true;
+    });
+    if (!items.length) {
+      packsGrid.textContent = "";
+      var emp = document.createElement("div");
+      emp.className = "pack-empty";
+      emp.textContent = "لا توجد حزم مطابقة للبحث الحالي.";
+      packsGrid.appendChild(emp);
+      return;
+    }
+    packsGrid.textContent = "";
     items.forEach(function(p){
       var card = document.createElement("article");
       card.className = "pack-card";
-      var swatches = (p.previewColors || []).map(function(c){ return '<i style="background:' + c + '"></i>'; }).join("");
-      var meta = [];
-      if (p.iconCount > 0) meta.push("<span>" + p.iconCount + " أيقونات PNG</span>");
-      if (p.wallpaperCount > 0) meta.push("<span>" + p.wallpaperCount + " خلفية</span>");
-      meta.push("<span>" + (p.sizeKb || 1) + " KB</span>");
-      card.innerHTML =
-        '<div>' +
-          '<div class="pack-top">' +
-            '<span class="pack-badge">' + (TYPE_LABELS[p.type] || p.type) + '</span>' +
-            '<div class="pack-swatches" aria-hidden="true">' + swatches + '</div>' +
-          '</div>' +
-          '<h3>' + p.name + '</h3>' +
-          '<p class="pack-sub">' + (p.subtitle || "") + '</p>' +
-          '<p class="pack-desc">' + (p.description || "") + '</p>' +
-        '</div>' +
-        '<div>' +
-          '<div class="pack-meta">' + meta.join("") + '</div>' +
-          '<div class="pack-actions">' +
-            '<button type="button" class="btn-ghost" data-preview="' + p.id + '">👁️ معاينة</button>' +
-            '<a class="btn" style="justify-content:center" href="' + p.downloadUrl + '" download>⬇ تحميل</a>' +
-          '</div>' +
-        '</div>';
+
+      var topWrap = document.createElement("div");
+      var top = document.createElement("div");
+      top.className = "pack-top";
+      var badge = document.createElement("span");
+      badge.className = "pack-badge";
+      badge.textContent = TYPE_LABELS[p.type] || String(p.type || "");
+      top.appendChild(badge);
+
+      var sw = document.createElement("div");
+      sw.className = "pack-swatches";
+      sw.setAttribute("aria-hidden", "true");
+      (p.previewColors || []).forEach(function(c){
+        var dot = document.createElement("i");
+        dot.style.background = safeHex(c);
+        sw.appendChild(dot);
+      });
+      top.appendChild(sw);
+      topWrap.appendChild(top);
+
+      var h3 = document.createElement("h3");
+      h3.textContent = String(p.name || "");
+      var sub = document.createElement("p");
+      sub.className = "pack-sub";
+      sub.textContent = String(p.subtitle || "");
+      var desc = document.createElement("p");
+      desc.className = "pack-desc";
+      desc.textContent = String(p.description || "");
+      topWrap.appendChild(h3);
+      topWrap.appendChild(sub);
+      topWrap.appendChild(desc);
+
+      var botWrap = document.createElement("div");
+      var metaEl = document.createElement("div");
+      metaEl.className = "pack-meta";
+      if (p.iconCount > 0) {
+        var s1 = document.createElement("span");
+        s1.textContent = Number(p.iconCount) + " أيقونات PNG";
+        metaEl.appendChild(s1);
+      }
+      if (p.wallpaperCount > 0) {
+        var s2 = document.createElement("span");
+        s2.textContent = Number(p.wallpaperCount) + " خلفية";
+        metaEl.appendChild(s2);
+      }
+      var s3 = document.createElement("span");
+      s3.textContent = (Number(p.sizeKb) || 1) + " KB";
+      metaEl.appendChild(s3);
+
+      var actions = document.createElement("div");
+      actions.className = "pack-actions";
+      var prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "btn-ghost";
+      prevBtn.setAttribute("data-preview", String(p.id || ""));
+      prevBtn.textContent = "👁️ معاينة";
+      var dlA = document.createElement("a");
+      dlA.className = "btn";
+      dlA.style.justifyContent = "center";
+      dlA.href = safeRelUrl(p.downloadUrl);
+      dlA.setAttribute("download", "");
+      dlA.textContent = "⬇ تحميل";
+      actions.appendChild(prevBtn);
+      actions.appendChild(dlA);
+
+      botWrap.appendChild(metaEl);
+      botWrap.appendChild(actions);
+      card.appendChild(topWrap);
+      card.appendChild(botWrap);
       packsGrid.appendChild(card);
     });
   }
@@ -1070,21 +1181,21 @@ footer a{color:var(--muted)}
     $("pm-title").textContent = p.name;
     $("pm-sub").textContent = p.subtitle || "";
     $("pm-desc").textContent = p.description || "";
-    $("pm-dl").href = p.downloadUrl;
+    $("pm-dl").href = safeRelUrl(p.downloadUrl);
     var stage = $("pm-stage");
-    stage.innerHTML = "";
+    stage.textContent = "";
     var wps = p.previewWallpapers || [];
     if (p.previewIcons) {
       if (wps.length > 0) {
         var wpImg = document.createElement("img");
         wpImg.className = "stage-wp";
-        wpImg.src = wps[0];
+        wpImg.src = safeRelUrl(wps[0]);
         wpImg.alt = "خلفية " + p.name;
         stage.appendChild(wpImg);
       }
       var icImg = document.createElement("img");
       icImg.className = "stage-icons";
-      icImg.src = p.previewIcons;
+      icImg.src = safeRelUrl(p.previewIcons);
       icImg.alt = "أيقونات " + p.name;
       stage.appendChild(icImg);
     } else if (wps.length > 0) {
@@ -1092,13 +1203,15 @@ footer a{color:var(--muted)}
       grid.className = "pack-wp-grid";
       wps.forEach(function(u){
         var im = document.createElement("img");
-        im.src = u;
+        im.src = safeRelUrl(u);
         im.alt = p.name;
         grid.appendChild(im);
       });
       stage.appendChild(grid);
     }
+    lastFocus = document.activeElement;
     packModal.classList.add("open");
+    if (pmClose) pmClose.focus();
   }
   if (packsGrid) {
     packsGrid.addEventListener("click", function(e){
@@ -1106,8 +1219,32 @@ footer a{color:var(--muted)}
       if (btn) openPackPreview(btn.dataset.preview);
     });
   }
-  if (pmClose) pmClose.addEventListener("click", function(){ packModal.classList.remove("open"); });
-  if (packModal) packModal.addEventListener("click", function(e){ if (e.target === packModal) packModal.classList.remove("open"); });
+  var lastFocus = null;
+  function closeModal(){
+    if (!packModal) return;
+    packModal.classList.remove("open");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+  if (pmClose) pmClose.addEventListener("click", closeModal);
+  if (packModal) packModal.addEventListener("click", function(e){ if (e.target === packModal) closeModal(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && packModal && packModal.classList.contains("open")) closeModal();
+  });
+
+  /* ---------- mobile nav toggle ---------- */
+  var navToggle = $("nav-toggle"), mainNav = $("main-nav");
+  if (navToggle && mainNav) {
+    navToggle.addEventListener("click", function(){
+      var isOpen = mainNav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mainNav.addEventListener("click", function(e){
+      if (e.target.tagName === "A") {
+        mainNav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
 
   if (packFilters) {
     packFilters.addEventListener("click", function(e){
@@ -1127,6 +1264,22 @@ footer a{color:var(--muted)}
     }
     renderPacks();
   }).catch(function(){ renderPacks(); });
+
+
+  var packSearch = $("pack-search");
+  if (packSearch) {
+    packSearch.addEventListener("input", function(e){
+      searchQuery = String(e.target.value || "").trim().toLowerCase();
+      renderPacks();
+    });
+  }
+/* ---------- scroll header state ---------- */
+  var headerEl = document.querySelector("header.nav");
+  if (headerEl) {
+    window.addEventListener("scroll", function(){
+      headerEl.classList.toggle("scrolled", window.scrollY > 18);
+    }, { passive: true });
+  }
 
   /* ---------- reveal on scroll ---------- */
   var els = document.querySelectorAll(".reveal");
