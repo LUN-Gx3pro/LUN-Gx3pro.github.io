@@ -274,6 +274,175 @@
         "themes/previews/silk-rose/wallpaper.jpg"
       ],
       "sha256": "dada5f50554f2ea99abfaabf80296b553e74e37ebf92ab159940e9b91c98c1ce"
+    },
+    {
+      "id": "algerian-zellige",
+      "type": "bundle",
+      "name": "Algerian Zellige",
+      "subtitle": "12 أيقونة · 1 خلفية",
+      "description": "حزمة Algerian Zellige متوافقة مع شاشة LUN-Gx3pro.",
+      "accentColor": "#168AAD",
+      "previewColors": [
+        "#0B0F17",
+        "#168AAD",
+        "#E2E8F0",
+        "#1E293B"
+      ],
+      "iconCount": 12,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 1629,
+      "version": "1.0.0",
+      "downloadUrl": "themes/packs/algerian-zellige-theme.zip",
+      "sha256": "dc881d7928de38f9d92f40037347573e4af0a9335974a6e1ee1e326ae80baf17",
+      "previewWallpapers": [
+        "themes/previews/algerian-zellige/wallpaper.jpg"
+      ]
+    },
+    {
+      "id": "diag-master-auto",
+      "type": "bundle",
+      "name": "Diag Master Auto",
+      "subtitle": "12 أيقونة · 2 خلفية",
+      "description": "حزمة Diag Master Auto متوافقة مع شاشة LUN-Gx3pro.",
+      "accentColor": "#DC2626",
+      "previewColors": [
+        "#0B0F17",
+        "#DC2626",
+        "#E2E8F0",
+        "#1E293B"
+      ],
+      "iconCount": 12,
+      "hasWallpaper": true,
+      "wallpaperCount": 2,
+      "sizeKb": 1284,
+      "version": "1.0.0",
+      "downloadUrl": "themes/packs/diag-master-auto-theme.zip",
+      "sha256": "da75f96c85987c9a5265a427d4ad2e12547570166333d536d7438787b97075d9",
+      "previewWallpapers": [
+        "themes/previews/diag-master-auto/wallpaper_1.jpg",
+        "themes/previews/diag-master-auto/wallpaper_2.jpg"
+      ]
+    },
+    {
+      "id": "geely-carbon-integrated",
+      "type": "bundle",
+      "name": "Geely Carbon Integrated",
+      "subtitle": "12 أيقونة · 1 خلفية",
+      "description": "حزمة Geely Carbon Integrated متوافقة مع شاشة LUN-Gx3pro.",
+      "accentColor": "#D71920",
+      "previewColors": [
+        "#0B0F17",
+        "#D71920",
+        "#E2E8F0",
+        "#1E293B"
+      ],
+      "iconCount": 12,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 469,
+      "version": "1.0.0",
+      "downloadUrl": "themes/packs/geely-carbon-integrated-theme.zip",
+      "sha256": "3cc7a56ce3ef493208c1780010d0abce32439a3f65380232b60689116968d48e",
+      "previewWallpapers": [
+        "themes/previews/geely-carbon-integrated/wallpaper.jpg"
+      ]
+    },
+    {
+      "id": "geely-gx3-pro",
+      "type": "bundle",
+      "name": "Geely GX3 Pro",
+      "subtitle": "12 أيقونة · 1 خلفية",
+      "description": "حزمة Geely GX3 Pro متوافقة مع شاشة LUN-Gx3pro.",
+      "accentColor": "#38BDF8",
+      "previewColors": [
+        "#0B0F17",
+        "#38BDF8",
+        "#E2E8F0",
+        "#1E293B"
+      ],
+      "iconCount": 12,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 370,
+      "version": "1.0.0",
+      "downloadUrl": "themes/packs/geely-gx3-pro.zip",
+      "sha256": "3909a3e2dd99e910f227463d9c996f1ad2039bc26a6b973a284522982bc0c914",
+      "previewWallpapers": [
+        "themes/previews/geely-gx3-pro/wallpaper.jpg"
+      ]
+    },
+    {
+      "id": "geely-gx3",
+      "type": "bundle",
+      "name": "geely gx3",
+      "subtitle": "12 أيقونة · 1 خلفية",
+      "description": "حزمة geely gx3 متوافقة مع شاشة LUN-Gx3pro.",
+      "accentColor": "#DC2626",
+      "previewColors": [
+        "#0B0F17",
+        "#DC2626",
+        "#E2E8F0",
+        "#1E293B"
+      ],
+      "iconCount": 12,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 1062,
+      "version": "1.0.0",
+      "downloadUrl": "themes/packs/geely-gx3-theme.zip",
+      "sha256": "60b1278a5efeaacaeeb3a8ab6a3acbf34070b00f04009de1193b66fcb5158a79",
+      "previewWallpapers": [
+        "themes/previews/geely-gx3/wallpaper.jpg"
+      ]
+    },
+    {
+      "id": "geely-sport-racing",
+      "type": "bundle",
+      "name": "Geely Sport Racing",
+      "subtitle": "12 أيقونة · 1 خلفية",
+      "description": "حزمة Geely Sport Racing متوافقة مع شاشة LUN-Gx3pro.",
+      "accentColor": "#E32636",
+      "previewColors": [
+        "#0B0F17",
+        "#E32636",
+        "#E2E8F0",
+        "#1E293B"
+      ],
+      "iconCount": 12,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 1326,
+      "version": "1.0.0",
+      "downloadUrl": "themes/packs/geely-sport-racing-theme.zip",
+      "sha256": "49c386ffc351050c2a11cd545800c816941298ba7b1c2112bb9fed3c6f3f6bdb",
+      "previewWallpapers": [
+        "themes/previews/geely-sport-racing/wallpaper.jpg"
+      ]
+    },
+    {
+      "id": "royal-jewelry",
+      "type": "bundle",
+      "name": "Royal Jewelry",
+      "subtitle": "12 أيقونة · 1 خلفية",
+      "description": "حزمة Royal Jewelry متوافقة مع شاشة LUN-Gx3pro.",
+      "accentColor": "#D4AF37",
+      "previewColors": [
+        "#0B0F17",
+        "#D4AF37",
+        "#E2E8F0",
+        "#1E293B"
+      ],
+      "iconCount": 12,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 1419,
+      "version": "1.0.0",
+      "downloadUrl": "themes/packs/royal-jewelry-theme.zip",
+      "sha256": "65bb0fadd136c8befa2819a44ec99cacceb125611cd0c075d22b17cd953a315d",
+      "previewWallpapers": [
+        "themes/previews/royal-jewelry/wallpaper.jpg"
+      ]
     }
   ]
 }
