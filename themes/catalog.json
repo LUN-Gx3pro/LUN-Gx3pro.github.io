@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-14",
   "baseUrl": "https://lun-gx3pro.github.io/themes/",
   "items": [
     {
@@ -25,7 +25,8 @@
       "previewIcons": "themes/previews/apple-carplay/icons_preview.png",
       "previewWallpapers": [
         "themes/previews/apple-carplay/wallpaper.jpg"
-      ]
+      ],
+      "sha256": "898e72b3812a366ec840e9d46924f08280d3492d161054c016163aa25260252c"
     },
     {
       "id": "piano-tiles",
@@ -49,7 +50,8 @@
       "previewIcons": "themes/previews/piano-tiles/icons_preview.png",
       "previewWallpapers": [
         "themes/previews/piano-tiles/wallpaper.jpg"
-      ]
+      ],
+      "sha256": "bd997f6e7e41c9bf9835e792976fc5e803835d0adab9e9295e04e13854805e5f"
     },
     {
       "id": "brushed-steel",
@@ -73,7 +75,8 @@
       "previewIcons": "themes/previews/brushed-steel/icons_preview.png",
       "previewWallpapers": [
         "themes/previews/brushed-steel/wallpaper.jpg"
-      ]
+      ],
+      "sha256": "173816faaa6f753e8322181a3df8b550f085f9a3263ce91d67eeba9f80af6c60"
     },
     {
       "id": "sakura-glow",
@@ -97,7 +100,8 @@
       "previewIcons": "themes/previews/sakura-glow/icons_preview.png",
       "previewWallpapers": [
         "themes/previews/sakura-glow/wallpaper.jpg"
-      ]
+      ],
+      "sha256": "47436a036e5dd966715216bd64e45b2efefe9e66c699345a7aec54df14066ba1"
     },
     {
       "id": "turbo-neon",
@@ -121,7 +125,8 @@
       "previewIcons": "themes/previews/turbo-neon/icons_preview.png",
       "previewWallpapers": [
         "themes/previews/turbo-neon/wallpaper.jpg"
-      ]
+      ],
+      "sha256": "60aa5b1448b9715720244969916d5cb8caf12326e960ef04325ba7a6b3720032"
     },
     {
       "id": "royal-gold-icons",
@@ -142,7 +147,8 @@
       "sizeKb": 14,
       "version": "1.0",
       "downloadUrl": "themes/packs/royal-gold-icons.zip",
-      "previewIcons": "themes/previews/royal-gold-icons/icons_preview.png"
+      "previewIcons": "themes/previews/royal-gold-icons/icons_preview.png",
+      "sha256": "36469bfd378d78b1590ba3f00e5fa879f110e0119f5569ba5f617248b7d59ccc"
     },
     {
       "id": "night-highway-wallpapers",
@@ -166,7 +172,8 @@
       "previewWallpapers": [
         "themes/previews/night-highway-wallpapers/wallpaper_1.jpg",
         "themes/previews/night-highway-wallpapers/wallpaper_2.jpg"
-      ]
+      ],
+      "sha256": "eee55b758e75dec73220d40371422cc146cd5c0780a652db29c8057ea6b11484"
     },
     {
       "id": "stealth-black",
@@ -190,7 +197,8 @@
       "previewIcons": "themes/previews/stealth-black/icons_preview.png",
       "previewWallpapers": [
         "themes/previews/stealth-black/wallpaper.jpg"
-      ]
+      ],
+      "sha256": "a01083d73e041252cc3bc42f0504246504ed57ec75a862690431668b13acd1c7"
     },
     {
       "id": "crystal-glass",
@@ -214,7 +222,8 @@
       "previewIcons": "themes/previews/crystal-glass/icons_preview.png",
       "previewWallpapers": [
         "themes/previews/crystal-glass/wallpaper.jpg"
-      ]
+      ],
+      "sha256": "bb94b0ea326d1162b7b43950c40e1586a72e12046eeac7fa806fc44121e05bee"
     },
     {
       "id": "carbon-fiber",
@@ -238,7 +247,8 @@
       "previewIcons": "themes/previews/carbon-fiber/icons_preview.png",
       "previewWallpapers": [
         "themes/previews/carbon-fiber/wallpaper.jpg"
-      ]
+      ],
+      "sha256": "8a670d9233a03e93f499b7146a99334b174cf75ee57deca6097df62841db4f98"
     },
     {
       "id": "silk-rose",
@@ -262,7 +272,8 @@
       "previewIcons": "themes/previews/silk-rose/icons_preview.png",
       "previewWallpapers": [
         "themes/previews/silk-rose/wallpaper.jpg"
-      ]
+      ],
+      "sha256": "0acd49a4da4bba03dd63a4e62a391ca82fd5349ee8424cbc2e3fd28894776a8a"
     }
   ]
 }

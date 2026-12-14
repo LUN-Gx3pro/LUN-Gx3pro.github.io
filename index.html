@@ -144,7 +144,22 @@ header.nav{
 /* ---------- download ---------- */
 .dl{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:26px}
 @media (max-width:900px){.dl{grid-template-columns:1fr}}
-.dl-main{border-color:var(--line);background:var(--card)}
+.dl-versions{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:26px}
+@media (max-width:900px){.dl-versions{grid-template-columns:1fr}}
+.dl-main{border-color:rgba(60,155,255,.45);background:linear-gradient(160deg,rgba(60,155,255,.14),rgba(15,23,42,.9) 65%,var(--card))}
+.dl-legacy{border-color:rgba(255,193,7,.28);background:linear-gradient(160deg,rgba(255,193,7,.06),var(--card) 60%)}
+.ver-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ver-ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ver-ico-blue{background:#0F172A;border:1.5px solid rgba(60,155,255,.65);box-shadow:0 6px 20px rgba(60,155,255,.25)}
+.ver-ico-old{background:#0E1A16;border:1.5px solid rgba(77,232,168,.35);opacity:.9}
+.ver-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ver-pill{font-size:.76rem;padding:3px 9px;border-radius:999px;font-weight:700}
+.ver-pill-blue{background:rgba(60,155,255,.18);color:#8CC8FF;border:1px solid rgba(60,155,255,.4)}
+.ver-pill-ok{background:rgba(77,232,168,.15);color:#7CEEC0;border:1px solid rgba(77,232,168,.35)}
+.ver-pill-warn{background:rgba(255,193,7,.14);color:#FFD666;border:1px solid rgba(255,193,7,.35)}
+.ver-note{margin:12px 0;padding:11px 14px;border-radius:12px;font-size:.88rem;line-height:1.6}
+.ver-note-blue{background:rgba(60,155,255,.1);border:1px solid rgba(60,155,255,.28);color:#DCEBFF}
+.ver-note-warn{background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.28);color:#F7E6B5}
 .rel-meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.92rem;margin:6px 0 18px}
 .rel-meta b{color:var(--text);font-variant-numeric:tabular-nums}
 .hash{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:.74rem;color:var(--muted);background:rgba(0,0,0,.35);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;word-break:break-all;margin-top:14px}
@@ -366,7 +381,7 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
       <a href="#security">الأمان</a>
       <a href="#faq">أسئلة</a>
       <a href="#suggest">الاقتراحات</a>
-      <a class="nav-cta" id="nav-cta" href="#download">تحميل v1.7.14</a>
+      <a class="nav-cta" id="nav-cta" href="#download">تحميل v1.8.0</a>
     </nav>
   </div>
 </header>
@@ -385,7 +400,7 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
         <span class="badge">لاسلكي أو USB</span>
         <span class="badge">معالج إعداد 6 خطوات</span>
         <span class="badge">عداد CVT و OBD-II</span>
-        <span class="badge">قرآن · راديو · YouTube Kids</span>
+        <span class="badge">قرآن · راديو · YouTube Music</span>
       </div>
       <div class="cta-row">
         <a class="btn" id="dl-btn" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener noreferrer">
@@ -475,8 +490,8 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
       </article>
       <article class="card feature reveal">
         <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-        <h3>قرآن وراديو و YouTube Kids <span class="tag-new">محسّن</span></h3>
-        <p>عرض السور في شبكة واضحة (عمودين × 4 صفوف) بالاسم الكامل دون اختصار، مع راديو الإنترنت ومواقيت الصلاة و YouTube Kids.</p>
+        <h3>قرآن وراديو و YouTube Music <span class="tag-new">محسّن</span></h3>
+        <p>عرض السور في شبكة واضحة (عمودين × 4 صفوف) بالاسم الكامل دون اختصار، مع راديو الإنترنت ومواقيت الصلاة وتشغيل YouTube Music في الخلفية.</p>
       </article>
       <article class="card feature reveal">
         <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div>
@@ -516,29 +531,76 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
 <!-- ================= DOWNLOAD ================= -->
 <section id="download">
   <div class="wrap">
-    <h2>آخر نسخة مستقرة</h2>
-    <p class="lead">الملف يُنزَّل مباشرة من مستودع الإصدارات الرسمي <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener noreferrer">LUN-Gx3pro-Releases</a> على GitHub.</p>
-    <div class="dl">
+    <span class="kicker">التحميل</span>
+    <h2>اختر النسخة المناسبة</h2>
+    <p class="lead">بدءاً من <strong>v1.8.0</strong> يعتمد التطبيق المعرّف الرسمي الجديد <code>com.lun.gx3pro</code> بالأيقونة الزرقاء، بينما تبقى الإصدارات السابقة على المعرّف القديم <code>app.x3pro</code>.</p>
+
+    <div class="dl-versions">
+      <!-- البطاقة 1: النسخة الجديدة المعتمدة -->
       <div class="card dl-main reveal">
-        <h3 id="rel-title" class="skeleton">جارٍ جلب آخر إصدار…</h3>
+        <div class="ver-head">
+          <div class="ver-ico ver-ico-blue" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+              <rect x="6" y="14" width="52" height="36" rx="10" stroke="#3C9BFF" stroke-width="3.5" fill="#132544"/>
+              <path d="M20 38L28 24L35 34L44 22" stroke="#7CC4FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="46" cy="40" r="3.5" fill="#3C9BFF"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="rel-title" class="skeleton" style="margin:0">جارٍ جلب آخر إصدار…</h3>
+            <div class="ver-pills">
+              <span class="ver-pill ver-pill-blue">الأيقونة الزرقاء · المعتمد</span>
+              <span class="ver-pill ver-pill-ok">com.lun.gx3pro</span>
+            </div>
+          </div>
+        </div>
         <div class="rel-meta" id="rel-meta"></div>
+        <div class="ver-note ver-note-blue">
+          <b>ميزة المعرّف الجديد:</b> يمكنك <b>تنصيب هذه النسخة جنباً إلى جنب مع النسخ القديمة</b> على نفس الهاتف دون أي تعارض، وهي النسخة الرسمية المعتمدة من هنا فصاعداً لجميع التحديثات والميزات (YouTube Music، التشفير، والأمان).
+        </div>
         <div class="cta-row">
-          <a class="btn" id="dl-btn-2" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⬇</span><span id="dl-label-2">تحميل APK</span></a>
+          <a class="btn" id="dl-btn-2" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/latest" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⬇</span><span id="dl-label-2">تحميل النسخة المعتمدة</span></a>
           <a class="btn ghost" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener noreferrer">كل الإصدارات</a>
         </div>
         <div class="hash" id="rel-hash" hidden></div>
         <ul class="notes" id="rel-notes" aria-label="ملاحظات الإصدار"></ul>
       </div>
-      <div class="card reveal">
-        <h3>خطوات التثبيت والتشغيل</h3>
-        <ol class="steps">
-          <li><b>نزّل ملف APK</b> واسمح لمتصفحك بتثبيت التطبيقات من مصادر غير معروفة عند طلب الأندرويد.</li>
-          <li><b>أكمل معالج الإعداد (6 خطوات):</b> اختر سيارتك، ناقل الحركة، هوية الشاشة، الثيم، والصلاحيات الأساسية.</li>
-          <li><b>امنح الصلاحيات المطلوبة:</b> فعّل صلاحية إمكانية الوصول (Accessibility) والموقع والإشعارات لتمكين اللمس من شاشة السيارة.</li>
-          <li><b>في التطبيق:</b> تأكد من إضاءة مؤشرات البلوتوث والواي فاي والـ GPS ثم اضغط زر <b>الاتصال</b>.</li>
-          <li><b>اتصل بالسيارة:</b> لاسلكياً عبر صفحة «ربط الهاتف» أو بكابل USB واختر LUN-Gx3pro مع «دائماً».</li>
-        </ol>
+
+      <!-- البطاقة 2: الإصدارات القديمة بالمعرف القديم -->
+      <div class="card dl-legacy reveal">
+        <div class="ver-head">
+          <div class="ver-ico ver-ico-old" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+              <rect x="6" y="14" width="52" height="36" rx="10" stroke="#4DE8A8" stroke-width="3" fill="#102920"/>
+              <path d="M22 32H42M32 22V42" stroke="#4DE8A8" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+            </svg>
+          </div>
+          <div>
+            <h3 style="margin:0">الإصدارات السابقة (v1.7.14 وما قبلها)</h3>
+            <div class="ver-pills">
+              <span class="ver-pill ver-pill-warn">المعرّف القديم: app.x3pro</span>
+            </div>
+          </div>
+        </div>
+        <div class="ver-note ver-note-warn">
+          <b>تنبيه مهم:</b> هذه النسخ مطوّرة طبقاً للمعرّف القديم <code>app.x3pro</code>، ويمكنها أن <b>تتصادم أو تتعارض مع تطبيقات أخرى من عائلة GX3 Pro أو نسخ مشابهة</b> تحمل نفس المعرّف.<br>
+          <b>النصيحة:</b> يُفضّل اعتماد <b>النسخة الجديدة المعتمدة</b> أعلاه لتفادي التعارض والحصول على التحديثات.
+        </div>
+        <div class="cta-row">
+          <a class="btn ghost" href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases/tag/v1.7.14" target="_blank" rel="noopener noreferrer">تحميل v1.7.14 (القديمة)</a>
+        </div>
       </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:20px">
+      <h3>خطوات التثبيت والتشغيل</h3>
+      <ol class="steps">
+        <li><b>نزّل ملف APK</b> واسمح لمتصفحك بتثبيت التطبيقات من مصادر غير معروفة عند طلب الأندرويد.</li>
+        <li><b>أكمل معالج الإعداد (6 خطوات):</b> اختر سيارتك، ناقل الحركة، هوية الشاشة، الثيم، والصلاحيات الأساسية.</li>
+        <li><b>امنح الصلاحيات المطلوبة:</b> فعّل صلاحية إمكانية الوصول (Accessibility) والموقع والإشعارات لتمكين اللمس من شاشة السيارة.</li>
+        <li><b>في التطبيق:</b> تأكد من إضاءة مؤشرات البلوتوث والواي فاي والـ GPS ثم اضغط زر <b>الاتصال</b>.</li>
+        <li><b>اتصل بالسيارة:</b> لاسلكياً عبر صفحة «ربط الهاتف» أو بكابل USB واختر LUN-Gx3pro مع «دائماً».</li>
+      </ol>
     </div>
 
     <div class="gpl-box reveal">
@@ -551,7 +613,7 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
 <section id="themes">
   <div class="wrap">
     <h2>معرض الثيمات وهوية شاشة السيارة</h2>
-    <p class="lead">جرّب مظهر شاشة السيارة كما يظهر في v1.7.14: اكتب اسم سيارتك أعلى المنتصف، واختر الثيم واللون ونمط الساعة والأومبيانس.</p>
+    <p class="lead">جرّب مظهر شاشة السيارة كما يظهر في v1.8.0: اكتب اسم سيارتك أعلى المنتصف، واختر الثيم واللون ونمط الساعة والأومبيانس.</p>
 
     <div class="studio">
       <div>
@@ -710,7 +772,7 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
               <tr><td><code>NEARBY_WIFI_DEVICES</code> و <code>CHANGE_WIFI_STATE</code></td><td>الاتصال اللاسلكي المباشر بوحدة السيارة.</td></tr>
               <tr><td><code>BLUETOOTH_CONNECT</code> و <code>MODIFY_AUDIO_SETTINGS</code></td><td>توجيه الصوت إلى بلوتوث السيارة وقراءة OBD-II.</td></tr>
               <tr><td><code>FOREGROUND_SERVICE</code> و <code>WAKE_LOCK</code></td><td>إبقاء جلسة الاتصال والصوت نشطة أثناء القيادة.</td></tr>
-              <tr><td><code>INTERNET</code> و <code>REQUEST_INSTALL_PACKAGES</code></td><td>الطقس، الراديو، القرآن، حزم الثيمات، YouTube Kids، والتحديثات الرسمية.</td></tr>
+              <tr><td><code>INTERNET</code></td><td>الطقس، الراديو، القرآن، حزم الثيمات، YouTube Music، والتحقق من التحديثات (تُفتح في المتصفح دون تثبيت داخلي).</td></tr>
               <tr><td><code>AccessibilityService</code></td><td>تنفيذ لمسات شاشة السيارة على الهاتف وزر الرجوع.</td></tr>
             </tbody>
           </table></div>
@@ -729,7 +791,7 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
               <tr><td><code>generativelanguage.googleapis.com</code></td><td>المساعد الصوتي عبر Gemini، فقط عند إدخال مفتاحك الخاص.</td></tr>
               <tr><td><code>mp3quran.net</code></td><td>فهرس القرّاء وملفات التلاوة الصوتية.</td></tr>
               <tr><td><code>*.api.radio-browser.info</code></td><td>دليل محطات الراديو العالمية.</td></tr>
-              <tr><td><code>m.youtube.com</code> و <code>youtubekids.com</code></td><td>شاشة YouTube و YouTube Kids داخل عارض الويب.</td></tr>
+              <tr><td><code>m.youtube.com</code> و <code>music.youtube.com</code></td><td>شاشة YouTube و YouTube Music داخل عارض الويب.</td></tr>
             </tbody>
           </table></div>
         </div>
