@@ -297,7 +297,8 @@
       "sha256": "dc881d7928de38f9d92f40037347573e4af0a9335974a6e1ee1e326ae80baf17",
       "previewWallpapers": [
         "themes/previews/algerian-zellige/wallpaper.jpg"
-      ]
+      ],
+      "previewIcons": "themes/previews/algerian-zellige/icons_preview.png"
     },
     {
       "id": "diag-master-auto",
@@ -322,7 +323,8 @@
       "previewWallpapers": [
         "themes/previews/diag-master-auto/wallpaper_1.jpg",
         "themes/previews/diag-master-auto/wallpaper_2.jpg"
-      ]
+      ],
+      "previewIcons": "themes/previews/diag-master-auto/icons_preview.png"
     },
     {
       "id": "geely-carbon-integrated",
@@ -346,7 +348,8 @@
       "sha256": "3cc7a56ce3ef493208c1780010d0abce32439a3f65380232b60689116968d48e",
       "previewWallpapers": [
         "themes/previews/geely-carbon-integrated/wallpaper.jpg"
-      ]
+      ],
+      "previewIcons": "themes/previews/geely-carbon-integrated/icons_preview.png"
     },
     {
       "id": "geely-gx3-pro",
@@ -370,7 +373,8 @@
       "sha256": "3909a3e2dd99e910f227463d9c996f1ad2039bc26a6b973a284522982bc0c914",
       "previewWallpapers": [
         "themes/previews/geely-gx3-pro/wallpaper.jpg"
-      ]
+      ],
+      "previewIcons": "themes/previews/geely-gx3-pro/icons_preview.png"
     },
     {
       "id": "geely-gx3",
@@ -394,7 +398,8 @@
       "sha256": "60b1278a5efeaacaeeb3a8ab6a3acbf34070b00f04009de1193b66fcb5158a79",
       "previewWallpapers": [
         "themes/previews/geely-gx3/wallpaper.jpg"
-      ]
+      ],
+      "previewIcons": "themes/previews/geely-gx3/icons_preview.png"
     },
     {
       "id": "geely-sport-racing",
@@ -418,7 +423,8 @@
       "sha256": "49c386ffc351050c2a11cd545800c816941298ba7b1c2112bb9fed3c6f3f6bdb",
       "previewWallpapers": [
         "themes/previews/geely-sport-racing/wallpaper.jpg"
-      ]
+      ],
+      "previewIcons": "themes/previews/geely-sport-racing/icons_preview.png"
     },
     {
       "id": "royal-jewelry",
@@ -442,7 +448,8 @@
       "sha256": "65bb0fadd136c8befa2819a44ec99cacceb125611cd0c075d22b17cd953a315d",
       "previewWallpapers": [
         "themes/previews/royal-jewelry/wallpaper.jpg"
-      ]
+      ],
+      "previewIcons": "themes/previews/royal-jewelry/icons_preview.png"
     }
   ]
 }
