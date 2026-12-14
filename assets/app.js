@@ -250,43 +250,65 @@
       var card = document.createElement("article");
       card.className = "pack-card";
 
+      // Top: Name + Badge + Subtitle
       var topWrap = document.createElement("div");
       var top = document.createElement("div");
       top.className = "pack-top";
+      var h3 = document.createElement("h3");
+      h3.style.margin = "0";
+      h3.textContent = String(p.name || "");
       var badge = document.createElement("span");
       badge.className = "pack-badge";
       badge.textContent = TYPE_LABELS[p.type] || String(p.type || "");
+      top.appendChild(h3);
       top.appendChild(badge);
-
-      var sw = document.createElement("div");
-      sw.className = "pack-swatches";
-      sw.setAttribute("aria-hidden", "true");
-      (p.previewColors || []).forEach(function(c){
-        var dot = document.createElement("i");
-        dot.style.background = safeHex(c);
-        sw.appendChild(dot);
-      });
-      top.appendChild(sw);
       topWrap.appendChild(top);
 
-      var h3 = document.createElement("h3");
-      h3.textContent = String(p.name || "");
       var sub = document.createElement("p");
       sub.className = "pack-sub";
+      sub.style.margin = "6px 0 0";
       sub.textContent = String(p.subtitle || "");
-      var desc = document.createElement("p");
-      desc.className = "pack-desc";
-      desc.textContent = String(p.description || "");
-      topWrap.appendChild(h3);
       topWrap.appendChild(sub);
-      topWrap.appendChild(desc);
 
+      // Middle: Direct Visual Preview (Wallpaper + Icons overlay)
+      var vis = document.createElement("div");
+      vis.className = "pack-visual";
+      vis.setAttribute("role", "button");
+      vis.setAttribute("tabindex", "0");
+      vis.setAttribute("aria-label", "معاينة " + String(p.name || ""));
+      vis.addEventListener("click", function(){ openPackPreview(String(p.id || "")); });
+      vis.addEventListener("keydown", function(ev){
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openPackPreview(String(p.id || ""));
+        }
+      });
+
+      var wps = Array.isArray(p.previewWallpapers) ? p.previewWallpapers : [];
+      if (wps.length > 0 && safeRelUrl(wps[0]) !== "#") {
+        var wpImg = document.createElement("img");
+        wpImg.className = "pack-vis-wp";
+        wpImg.loading = "lazy";
+        wpImg.alt = String(p.name || "") + " wallpaper";
+        wpImg.src = safeRelUrl(wps[0]);
+        vis.appendChild(wpImg);
+      }
+      if (p.previewIcons && safeRelUrl(p.previewIcons) !== "#") {
+        var icImg = document.createElement("img");
+        icImg.className = "pack-vis-ic";
+        icImg.loading = "lazy";
+        icImg.alt = String(p.name || "") + " icons";
+        icImg.src = safeRelUrl(p.previewIcons);
+        vis.appendChild(icImg);
+      }
+
+      // Bottom: Meta + Actions
       var botWrap = document.createElement("div");
       var metaEl = document.createElement("div");
       metaEl.className = "pack-meta";
       if (p.iconCount > 0) {
         var s1 = document.createElement("span");
-        s1.textContent = Number(p.iconCount) + " أيقونات PNG";
+        s1.textContent = Number(p.iconCount) + " أيقونة PNG";
         metaEl.appendChild(s1);
       }
       if (p.wallpaperCount > 0) {
@@ -304,19 +326,20 @@
       prevBtn.type = "button";
       prevBtn.className = "btn-ghost";
       prevBtn.setAttribute("data-preview", String(p.id || ""));
-      prevBtn.textContent = "👁️ معاينة";
+      prevBtn.textContent = "تكبير المعاينة";
       var dlA = document.createElement("a");
       dlA.className = "btn";
       dlA.style.justifyContent = "center";
       dlA.href = safeRelUrl(p.downloadUrl);
       dlA.setAttribute("download", "");
-      dlA.textContent = "⬇ تحميل";
+      dlA.textContent = "تحميل";
       actions.appendChild(prevBtn);
       actions.appendChild(dlA);
 
       botWrap.appendChild(metaEl);
       botWrap.appendChild(actions);
       card.appendChild(topWrap);
+      card.appendChild(vis);
       card.appendChild(botWrap);
       packsGrid.appendChild(card);
     });

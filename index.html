@@ -317,6 +317,10 @@ footer a{color:var(--muted)}
     .packs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:16px;margin-top:20px}
     .pack-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:20px;border-radius:18px;background:rgba(21,26,29,.88);border:1px solid var(--border);transition:transform .2s,border-color .2s}
     .pack-card:hover{border-color:rgba(94,211,168,.4)}
+    .pack-visual{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,rgba(56,189,248,.12),rgba(11,15,20,.96));border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .pack-vis-wp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:transform .25s ease}
+    .pack-card:hover .pack-vis-wp{transform:scale(1.03)}
+    .pack-vis-ic{position:relative;z-index:2;max-width:86%;max-height:84%;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.75));border-radius:10px}
     .pack-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
     .pack-badge{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(94,211,168,.12);color:var(--mint);border:1px solid rgba(94,211,168,.28)}
     .pack-swatches{display:flex;gap:5px}
