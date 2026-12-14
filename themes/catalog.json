@@ -101,7 +101,7 @@
       "previewWallpapers": [
         "themes/previews/sakura-glow/wallpaper.jpg"
       ],
-      "sha256": "47436a036e5dd966715216bd64e45b2efefe9e66c699345a7aec54df14066ba1"
+      "sha256": "d4fef7c20f589c5cf3e1e82aeb1a082e6917565e8edfde1c0ea57d460509e580"
     },
     {
       "id": "turbo-neon",
@@ -126,7 +126,7 @@
       "previewWallpapers": [
         "themes/previews/turbo-neon/wallpaper.jpg"
       ],
-      "sha256": "60aa5b1448b9715720244969916d5cb8caf12326e960ef04325ba7a6b3720032"
+      "sha256": "7b66432842d9b516bffbf0aa8b72df7a1ea8ba76d0e70b8308ba9f8aa0b8f1f6"
     },
     {
       "id": "royal-gold-icons",
@@ -173,7 +173,7 @@
         "themes/previews/night-highway-wallpapers/wallpaper_1.jpg",
         "themes/previews/night-highway-wallpapers/wallpaper_2.jpg"
       ],
-      "sha256": "eee55b758e75dec73220d40371422cc146cd5c0780a652db29c8057ea6b11484"
+      "sha256": "cf4dd992b4d77e9479d0f20e57e0a19a25e3c04277b5c19fdad2e06ebc5b639b"
     },
     {
       "id": "stealth-black",
@@ -198,7 +198,7 @@
       "previewWallpapers": [
         "themes/previews/stealth-black/wallpaper.jpg"
       ],
-      "sha256": "a01083d73e041252cc3bc42f0504246504ed57ec75a862690431668b13acd1c7"
+      "sha256": "7a9648ea05955fd674c1cdab67407d24d2cdad035fdbc525c302083e28b0823c"
     },
     {
       "id": "crystal-glass",
@@ -223,7 +223,7 @@
       "previewWallpapers": [
         "themes/previews/crystal-glass/wallpaper.jpg"
       ],
-      "sha256": "bb94b0ea326d1162b7b43950c40e1586a72e12046eeac7fa806fc44121e05bee"
+      "sha256": "6226aa746e5106f10e39c00b7a1a7d44ab959af75395aea3b2399b05b1beff0f"
     },
     {
       "id": "carbon-fiber",
@@ -248,7 +248,7 @@
       "previewWallpapers": [
         "themes/previews/carbon-fiber/wallpaper.jpg"
       ],
-      "sha256": "8a670d9233a03e93f499b7146a99334b174cf75ee57deca6097df62841db4f98"
+      "sha256": "670d3b438cdba4b7ef2bf76f64db96faf525a2745bc311869210251f285d6607"
     },
     {
       "id": "silk-rose",
@@ -273,7 +273,7 @@
       "previewWallpapers": [
         "themes/previews/silk-rose/wallpaper.jpg"
       ],
-      "sha256": "0acd49a4da4bba03dd63a4e62a391ca82fd5349ee8424cbc2e3fd28894776a8a"
+      "sha256": "dada5f50554f2ea99abfaabf80296b553e74e37ebf92ab159940e9b91c98c1ce"
     }
   ]
 }
