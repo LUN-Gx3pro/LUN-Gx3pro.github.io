@@ -52,7 +52,9 @@ header.nav{
   padding-top:env(safe-area-inset-top,0);
 }
 .nav .wrap{display:flex;align-items:center;gap:16px;min-height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);font-size:1.1rem;white-space:nowrap}
+.brand{display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;color:var(--text);font-size:1.08rem;line-height:1.1;white-space:nowrap;padding:4px 0}
+.brand-row{display:flex;align-items:center;gap:10px}
+.brand-credit{font-size:.66rem;font-weight:500;color:var(--muted);line-height:1;letter-spacing:.01em}
 .brand:hover{text-decoration:none}
 .brand svg{width:34px;height:auto;flex:none}
 .skip-link{position:absolute;inset-inline-start:12px;top:-120px;z-index:200;background:var(--mint);color:#04130D;padding:10px 16px;border-radius:10px;font-weight:800;transition:top .15s}
@@ -373,8 +375,11 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="LUN-Gx3pro — الرئيسية">
-      <svg viewBox="10 10 380 340" aria-hidden="true"><path d="M170.6 37Q200 20 229.4 37L309.1 83Q338.6 100 338.6 134L338.6 226Q338.6 260 309.1 277L229.4 323Q200 340 170.6 323L90.9 277Q61.4 260 61.4 226L61.4 134Q61.4 100 90.9 83Z" fill="none" stroke="#4DE8A8" stroke-width="26" stroke-linejoin="round"/><path d="M158 140V206H216" fill="none" stroke="#3C9BFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      LUN-Gx3pro
+      <span class="brand-row">
+        <svg viewBox="10 10 380 340" aria-hidden="true"><path d="M170.6 37Q200 20 229.4 37L309.1 83Q338.6 100 338.6 134L338.6 226Q338.6 260 309.1 277L229.4 323Q200 340 170.6 323L90.9 277Q61.4 260 61.4 226L61.4 134Q61.4 100 90.9 83Z" fill="none" stroke="#4DE8A8" stroke-width="26" stroke-linejoin="round"/><path d="M158 140V206H216" fill="none" stroke="#3C9BFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        LUN-Gx3pro
+      </span>
+      <span class="brand-credit">من تطوير <bdi dir="ltr">ME.Adel @2026</bdi></span>
     </a>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="فتح قائمة التنقل">☰</button>
     <nav id="main-nav" aria-label="التنقل الرئيسي">
