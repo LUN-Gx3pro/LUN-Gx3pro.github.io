@@ -1,8 +1,81 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-19",
   "baseUrl": "https://lun-gx3pro.github.io/themes/",
   "items": [
+    {
+      "id": "ath-yanni-v2",
+      "type": "bundle",
+      "name": "آث يني (فضة ومرجان قبائلي)",
+      "subtitle": "ألبوم تراثي متكامل · 13 أيقونة + خلفية جرجرة",
+      "description": "13 أيقونة فاخرة مستوحاة من حلي آث يني الفضية المنقوشة والمرجان الأحمر والمينا الملونة، مع خلفية جبال جرجرة عند الغسق.",
+      "accentColor": "#C63D2F",
+      "previewColors": [
+        "#1C2026",
+        "#BFC4CA",
+        "#C63D2F",
+        "#1E7F4F"
+      ],
+      "iconCount": 13,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 5012,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/ath-yanni-v2.zip",
+      "previewIcons": "themes/previews/ath-yanni-v2/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/ath-yanni-v2/wallpaper.jpg"
+      ],
+      "sha256": "95e5c705fc6b573440866f8218d6f58be8e42ff6989139f8335d9c8c821b4c5a"
+    },
+    {
+      "id": "chaoui-aures",
+      "type": "bundle",
+      "name": "الشاوية (الأوراس: باتنة، خنشلة، أم البواقي)",
+      "subtitle": "ألبوم تراثي متكامل · 13 أيقونة + خلفية الأوراس",
+      "description": "13 أيقونة بفضة الأوراس المعتّقة وزوايا المعيّن المتدرج المستوحاة من الخلال الشاوي وفصوص العقيق والعنبر، مع خلفية غسق جبال الأوراس.",
+      "accentColor": "#B8472A",
+      "previewColors": [
+        "#1D2024",
+        "#A9A8A5",
+        "#B8472A",
+        "#2C8A86"
+      ],
+      "iconCount": 13,
+      "hasWallpaper": true,
+      "wallpaperCount": 1,
+      "sizeKb": 4678,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/chaoui-aures.zip",
+      "previewIcons": "themes/previews/chaoui-aures/icons_preview.png",
+      "previewWallpapers": [
+        "themes/previews/chaoui-aures/wallpaper.jpg"
+      ],
+      "sha256": "42804c3104f14ddf31550a3110e2ae1ff3aa3b980d814b1a486b539b2cbc55eb"
+    },
+    {
+      "id": "android-auto-style",
+      "type": "icons",
+      "name": "ستايل أندرويد أوتو (Android Auto)",
+      "subtitle": "حزمة أيقونات دائرية · 13 أيقونة",
+      "description": "13 أيقونة دائرية موحّدة بأسلوب Material Design / Android Auto بألوان واضحة ومريحة للقيادة.",
+      "accentColor": "#1A73E8",
+      "previewColors": [
+        "#1A73E8",
+        "#E50914",
+        "#00897B",
+        "#FB8C00"
+      ],
+      "iconCount": 13,
+      "hasWallpaper": false,
+      "wallpaperCount": 0,
+      "sizeKb": 1855,
+      "version": "1.0",
+      "downloadUrl": "themes/packs/android-auto-style.zip",
+      "previewIcons": "themes/previews/android-auto-style/icons_preview.png",
+      "previewWallpapers": [],
+      "sha256": "5b4a6d44f6cae1d77cfb0ffe1641f53ed37c5af54b53d3bc6f1d832291753dbe"
+    },
     {
       "id": "apple-carplay",
       "type": "bundle",
