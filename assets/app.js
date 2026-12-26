@@ -459,12 +459,102 @@
       renderPacks();
     });
   }
-/* ---------- scroll header state ---------- */
+  /* ---------- scroll header state ---------- */
   var headerEl = document.querySelector("header.nav");
   if (headerEl) {
     window.addEventListener("scroll", function(){
       headerEl.classList.toggle("scrolled", window.scrollY > 18);
     }, { passive: true });
+  }
+
+  /* ---------- qr share modal ---------- */
+  var SITE_URL = "https://lun-gx3pro.github.io/";
+  var shareModal = $("share-modal"), smClose = $("sm-close"), smCopy = $("sm-copy"), smNative = $("sm-native"), smStatus = $("sm-status");
+  var lastShareFocus = null, statusTimer = null;
+
+  function setShareStatus(msg, isErr){
+    if (!smStatus) return;
+    clearTimeout(statusTimer);
+    smStatus.className = "share-status" + (isErr ? " err" : "");
+    smStatus.textContent = msg;
+    if (msg) {
+      statusTimer = setTimeout(function(){ smStatus.textContent = ""; }, 2600);
+    }
+  }
+  function openShareModal(trigger){
+    if (!shareModal) return;
+    lastShareFocus = trigger || document.activeElement;
+    if (smStatus) smStatus.textContent = "";
+    shareModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (smClose) smClose.focus();
+  }
+  function closeShareModal(){
+    if (!shareModal) return;
+    shareModal.classList.remove("open");
+    document.body.style.overflow = "";
+    clearTimeout(statusTimer);
+    if (smStatus) smStatus.textContent = "";
+    if (lastShareFocus && typeof lastShareFocus.focus === "function") lastShareFocus.focus();
+  }
+  if (shareModal) {
+    document.querySelectorAll("[data-open-share]").forEach(function(btn){
+      btn.addEventListener("click", function(){ openShareModal(btn); });
+    });
+    if (smClose) smClose.addEventListener("click", closeShareModal);
+    shareModal.addEventListener("click", function(e){ if (e.target === shareModal) closeShareModal(); });
+    document.addEventListener("keydown", function(e){
+      if (!shareModal.classList.contains("open")) return;
+      if (e.key === "Escape") { closeShareModal(); return; }
+      if (e.key === "Tab") {
+        var focusables = Array.prototype.slice.call(
+          shareModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter(function(el){ return el.offsetParent !== null; });
+        if (!focusables.length) return;
+        var first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      }
+    });
+    if (smCopy) {
+      smCopy.addEventListener("click", function(){
+        function fallbackCopy(){
+          var ta = document.createElement("textarea");
+          ta.value = SITE_URL; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try {
+            document.execCommand("copy");
+            setShareStatus("تم النسخ");
+          } catch(err) {
+            setShareStatus("تعذّر النسخ التلقائي", true);
+          }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SITE_URL).then(function(){
+            setShareStatus("تم النسخ");
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+    }
+    if (smNative && typeof navigator.share === "function") {
+      smNative.hidden = false;
+      smNative.addEventListener("click", function(){
+        navigator.share({
+          title: document.title || "LUN-Gx3pro",
+          text: "LUN-Gx3pro — واجهة القيادة لشاشة سيارتك",
+          url: SITE_URL
+        }).catch(function(err){
+          if (err && err.name !== "AbortError") setShareStatus("تعذّرت المشاركة", true);
+        });
+      });
+    }
   }
 
 })();

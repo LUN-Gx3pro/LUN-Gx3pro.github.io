@@ -419,6 +419,19 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
 }
 .pack-search:focus{outline:none;border-color:var(--mint);background:rgba(0,0,0,.5)}
 .pack-empty{grid-column:1/-1;text-align:center;padding:28px;border-radius:16px;border:1px dashed var(--line-2);color:var(--muted)}
+
+/* ---------- share modal ---------- */
+.share-modal-box{width:min(420px,100%);text-align:center}
+.share-modal-box .pack-modal-head{text-align:start;align-items:flex-start}
+.qr-frame{background:#FFFFFF;padding:12px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin:8px auto 14px;max-width:100%}
+.qr-frame img{display:block;width:min(220px,100%);height:auto;aspect-ratio:1/1}
+.share-url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;margin:0 0 14px;overflow-wrap:anywhere;user-select:all}
+.share-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.share-actions .btn{flex:1 1 140px}
+.share-status{min-height:1.4em;margin:10px 0 0;font-size:.88rem;font-weight:700;color:var(--green)}
+.share-status.err{color:#FF6B6B}
+.footer-link-btn{background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer}
+.footer-link-btn:hover{color:var(--text);text-decoration:underline}
 </style>
 </head>
 <body>
@@ -469,6 +482,9 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span id="dl-label">تحميل آخر نسخة مستقرة</span>
         </a>
         <a class="btn ghost" href="#themes">جرّب واجهة السيارة</a>
+        <button type="button" class="btn ghost" id="share-btn" data-open-share>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg><span>مشاركة</span>
+        </button>
       </div>
       <p class="hero-note" id="hero-note">يُجلب رابط آخر إصدار رسمي تلقائياً من مستودع LUN-Gx3pro-Releases.</p>
     </div>
@@ -971,12 +987,34 @@ header.nav.scrolled{border-bottom-color:rgba(255,255,255,.14)}
         <a href="https://github.com/LUN-Gx3pro/LUN-Gx3pro-Releases/releases" target="_blank" rel="noopener noreferrer">الإصدارات</a>
         <a href="#security">الأمان</a>
         <a href="#suggest">الاقتراحات</a>
+        <button type="button" class="footer-link-btn" data-open-share>مشاركة</button>
         <a href="#top">للأعلى ↑</a>
       </div>
     </div>
     <p style="margin:14px 0 0">LUN-Gx3pro تطبيق (لانشر) مستقل يعمل على الهاتف، وليس منتجاً رسمياً ولا تابعاً لأي شركة سيارات (بما فيها Geely أو Livan) أو لـ Google. الشعار تصميم خاص بالمشروع. «Android Auto» و«Geely» وسائر الأسماء علامات تجارية لأصحابها وتُذكر للإشارة إلى التوافق فقط.</p>
   </div>
 </footer>
+
+<div class="pack-modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="sm-title" aria-describedby="sm-sub">
+  <div class="pack-modal-box share-modal-box">
+    <div class="pack-modal-head">
+      <div>
+        <h3 id="sm-title" style="margin:0">مشاركة الموقع</h3>
+        <p id="sm-sub" style="margin:4px 0 0;font-size:.86rem;color:var(--muted)">امسح الرمز بكاميرا الهاتف لفتح الموقع مباشرة</p>
+      </div>
+      <button type="button" class="pack-modal-close" id="sm-close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="qr-frame">
+      <img src="assets/qr-site.svg" width="220" height="220" alt="رمز QR لفتح موقع LUN-Gx3pro">
+    </div>
+    <div class="share-url" dir="ltr">https://lun-gx3pro.github.io/</div>
+    <div class="share-actions">
+      <button type="button" class="btn" id="sm-copy">نسخ الرابط</button>
+      <button type="button" class="btn ghost" id="sm-native" hidden>مشاركة...</button>
+    </div>
+    <p class="share-status" id="sm-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
 
 <script src="assets/app.js" defer></script>
 </body>
